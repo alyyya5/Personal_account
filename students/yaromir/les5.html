@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Теория | Квадратные уравнения</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        background: linear-gradient(145deg, #0b1a33 0%, #1d2f4a 100%);
+        font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        padding: 30px 20px;
+        min-height: 100vh;
+        color: #0b1a33;
+        line-height: 1.65;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .card {
+        background: rgba(255,255,255,0.97);
+        border-radius: 24px;
+        padding: 26px 30px;
+        margin-bottom: 26px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        border-left: 8px solid #2a6fdb;
+    }
+    .card.green { border-left-color: #06d6a0; }
+    .card.purple { border-left-color: #7c4dff; }
+    .card.orange { border-left-color: #f5a623; }
+    .card.teal { border-left-color: #14b8a6; }
+
+    .card h2 {
+        font-size: 1.55rem; font-weight: 800; margin-bottom: 16px;
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        letter-spacing: -.3px;
+    }
+    .card h2 .badge {
+        background: #2a6fdb; color: white; font-size: .85rem;
+        padding: 2px 14px; border-radius: 40px; line-height: 1.9;
+        letter-spacing: 0;
+    }
+    .card h2 .badge.green { background: #06d6a0; color: #0b1a33; }
+    .card h2 .badge.purple { background: #7c4dff; }
+    .card h2 .badge.orange { background: #f5a623; color: #0b1a33; }
+
+    .goal {
+        display: flex; gap: 16px; align-items: flex-start;
+        background: linear-gradient(135deg, #eef4ff 0%, #f6f9ff 100%);
+        border: 2px solid #2a6fdb; border-radius: 16px;
+        padding: 16px 20px; margin: 0 0 18px;
+    }
+    .goal.green  { background: linear-gradient(135deg,#e9fbf4 0%,#f4fdf9 100%); border-color:#06d6a0; }
+    .goal.purple { background: linear-gradient(135deg,#f3efff 0%,#faf7ff 100%); border-color:#7c4dff; }
+    .goal.orange { background: linear-gradient(135deg,#fdf5e6 0%,#fffaf0 100%); border-color:#f5a623; }
+
+    .goal .icon {
+        flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px;
+        background: #2a6fdb; color: #fff; display: flex; align-items: center;
+        justify-content: center; font-size: 1.3rem; font-weight: 800;
+    }
+    .goal.green  .icon { background:#06d6a0; color:#0b1a33; }
+    .goal.purple .icon { background:#7c4dff; }
+    .goal.orange .icon { background:#f5a623; color:#0b1a33; }
+
+    .goal .txt { flex: 1; }
+    .goal .txt .lbl {
+        font-size: .78rem; font-weight: 800; letter-spacing: 1.5px;
+        text-transform: uppercase; color: #2a6fdb; margin-bottom: 3px;
+    }
+    .goal.green  .txt .lbl { color:#059669; }
+    .goal.purple .txt .lbl { color:#5a2fd6; }
+    .goal.orange .txt .lbl { color:#b47d2a; }
+    .goal .txt .what { font-size: 1.06rem; font-weight: 700; color:#0b1a33; margin-bottom: 4px; }
+    .goal .txt .why  { font-size: .96rem; color:#2c3e5a; }
+
+    .sub {
+        display: flex; align-items: center; gap: 10px;
+        font-size: .82rem; font-weight: 800; letter-spacing: 1.4px;
+        text-transform: uppercase; color: #5b6478; margin: 22px 0 10px;
+    }
+    .sub .line { flex:1; height:1px; background:#dde4ef; }
+    .sub .tag { background:#eef2ff; color:#4f46e5; padding: 3px 10px; border-radius: 6px; letter-spacing: 1px; }
+    .sub.g .tag { background:#e9fbf4; color:#059669; }
+    .sub.o .tag { background:#fdf5e6; color:#b47d2a; }
+    .sub.p .tag { background:#f3efff; color:#5a2fd6; }
+
+    .props { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0 4px; }
+    .prop { background:#fbfcff; border:1.5px solid #dde4ef; border-radius:14px; padding:12px 14px; position:relative; }
+    .prop .label { font-size:.72rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#7a8699; margin-bottom:6px; }
+    .prop .f { font-size:1.08rem; text-align:center; margin:6px 0; }
+    .prop .cond { font-size:.85rem; color:#5b6478; text-align:center; border-top:1px dashed #dde4ef; padding-top:6px; margin-top:6px; }
+    .prop.hi { border-color:#2a6fdb; background:#eef4ff; }
+    .prop.hi .label { color:#2a6fdb; }
+
+    .flow { display:flex; align-items:stretch; gap:0; flex-wrap:wrap; margin:14px 0; }
+    .flow .node { flex:1 1 150px; background:#fbfcff; border:1.5px solid #dde4ef; border-radius:14px; padding:12px 14px; font-size:.94rem; min-width:140px; }
+    .flow .node .h { font-size:.7rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#7a8699; margin-bottom:4px; }
+    .flow .arr { flex:0 0 26px; display:flex; align-items:center; justify-content:center; color:#98a6bc; font-weight:800; font-size:1.2rem; }
+    @media (max-width: 640px) { .flow { flex-direction:column; } .flow .arr { transform: rotate(90deg); } }
+
+    .example {
+        background:#fcf3e0; border-left:5px solid #e8b84b; border-radius:12px;
+        padding:14px 18px; margin:12px 0; font-size:.98rem; line-height:1.85;
+    }
+    .example .tagx {
+        display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:1px;
+        text-transform:uppercase; color:#b47d2a; background:#faeacb;
+        padding:2px 8px; border-radius:5px; margin-bottom:6px;
+    }
+    .example b { color:#b47d2a; }
+    .example .ans { display:inline-block; margin-top:6px; font-weight:800; color:#0f766e;
+        background:#ecfdf5; border:1px solid #b7f0dd; padding:3px 10px; border-radius:8px; }
+
+    .warn { background:#fdf2f2; border-left:5px solid #ec4899; border-radius:12px; padding:12px 16px; margin:12px 0; font-size:.96rem; }
+    .warn b { color:#be185d; }
+    .note { background:#f0f7f0; border-left:5px solid #06d6a0; border-radius:12px; padding:12px 16px; margin:12px 0; font-size:.96rem; }
+    .note b { color:#059669; }
+
+    .section-divider { text-align:center; font-size:1.6rem; font-weight:800; color:rgba(255,255,255,0.18); padding:10px 0 20px; letter-spacing:6px; }
+
+    @media print {
+        body { background:white; padding:10px; }
+        .card, .task { box-shadow:none !important; break-inside:avoid; }
+        .section-divider { color:#ccc; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ============================================================ -->
+<div class="section-divider">✦ КВАДРАТНЫЕ УРАВНЕНИЯ ✦</div>
+
+<!-- ============================================================ -->
+<!--  ПОДТЕМА 1 — НЕПОЛНЫЕ                                          -->
+<!-- ============================================================ -->
+
+<div class="card green">
+    <h2><span class="badge green">Подтема 1</span> Неполные квадратные уравнения</h2>
+
+    <div class="goal green">
+        <div class="icon">?</div>
+        <div class="txt">
+            <div class="lbl">Что мы делаем и зачем</div>
+            <div class="what">Решаем уравнение \(ax^2+bx+c=0\), в котором \(b=0\) или \(c=0\) (или оба).</div>
+            <div class="why">Дискриминант здесь не нужен: уравнение решается разложением на множители или извлечением корня. Это самый быстрый тип квадратного уравнения.</div>
+        </div>
+    </div>
+
+    <div class="sub g"><span class="tag">Три вида неполных</span><span class="line"></span></div>
+
+    <div class="props">
+        <div class="prop hi">
+            <div class="label">Вид 1: \(c=0\)</div>
+            <div class="f">\(ax^2+bx=0\)</div>
+            <div class="cond">\(x(ax+b)=0\;\Rightarrow\;x=0\) или \(x=-\dfrac{b}{a}\)</div>
+        </div>
+        <div class="prop hi">
+            <div class="label">Вид 2: \(b=0\)</div>
+            <div class="f">\(ax^2+c=0\)</div>
+            <div class="cond">\(x^2=-\dfrac{c}{a}\); если правая часть \(\ge0\) — два корня \(\pm\sqrt{}\), иначе корней нет</div>
+        </div>
+        <div class="prop hi">
+            <div class="label">Вид 3: \(b=0,\;c=0\)</div>
+            <div class="f">\(ax^2=0\)</div>
+            <div class="cond">единственный корень \(x=0\)</div>
+        </div>
+    </div>
+
+    <div class="warn">
+        <b>Ловушка.</b> В уравнении \(ax^2+c=0\) нельзя «просто перенести и извлечь корень», не проверив знак:
+        если после переноса \(x^2\) равно отрицательному числу — корней нет. И не забывай про \(\pm\): корней два.
+    </div>
+
+    <div class="sub g"><span class="tag">Как решаем</span><span class="line"></span></div>
+
+    <div class="flow">
+        <div class="node"><div class="h">Шаг 1</div>Определи, какой коэффициент равен нулю</div>
+        <div class="arr">→</div>
+        <div class="node"><div class="h">Шаг 2</div>Выбери приём: вынести \(x\) или извлечь корень</div>
+        <div class="arr">→</div>
+        <div class="node"><div class="h">Шаг 3</div>Получи корни (или вывод «корней нет»)</div>
+        <div class="arr">→</div>
+        <div class="node"><div class="h">Шаг 4</div>Запиши ответ</div>
+    </div>
+
+    <div class="sub o"><span class="tag">Разобранные примеры</span><span class="line"></span></div>
+
+    <div class="example">
+        <div class="tagx">Пример 1 — \(c=0\)</div>
+        \(3x^2-12x=0\)<br>
+        \(3x(x-4)=0\;\Rightarrow\;x=0\) или \(x=4\).<br>
+        <span class="ans">Ответ: \(x=0;\;x=4\)</span>
+    </div>
+
+    <div class="example">
+        <div class="tagx">Пример 2 — \(b=0\)</div>
+        \(2x^2-18=0\)<br>
+        \(2x^2=18\;\Rightarrow\;x^2=9\;\Rightarrow\;x=\pm3\).<br>
+        <span class="ans">Ответ: \(x=\pm3\)</span>
+    </div>
+
+    <div class="example">
+        <div class="tagx">Пример 3 — корней нет</div>
+        \(x^2+9=0\)<br>
+        \(x^2=-9\) — квадрат не бывает отрицательным.<br>
+        <span class="ans">Ответ: корней нет</span>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  ПОДТЕМА 2 — ПОЛНЫЕ, ДИСКРИМИНАНТ                              -->
+<!-- ============================================================ -->
+
+<div class="card purple">
+    <h2><span class="badge purple">Подтема 2</span> Полные уравнения: дискриминант</h2>
+
+    <div class="goal purple">
+        <div class="icon">?</div>
+        <div class="txt">
+            <div class="lbl">Что мы делаем и зачем</div>
+            <div class="what">Решаем уравнение \(ax^2+bx+c=0\), где все коэффициенты ненулевые.</div>
+            <div class="why">Здесь работает универсальный инструмент — дискриминант \(D=b^2-4ac\). По его знаку сразу видно, сколько корней, а формула даёт сами корни.</div>
+        </div>
+    </div>
+
+    <div class="sub p"><span class="tag">Формулы</span><span class="line"></span></div>
+
+    <div class="props">
+        <div class="prop hi">
+            <div class="label">Дискриминант</div>
+            <div class="f">\(D=b^2-4ac\)</div>
+            <div class="cond">считаем первым делом</div>
+        </div>
+        <div class="prop hi">
+            <div class="label">Корни</div>
+            <div class="f">\(x_{1,2}=\dfrac{-b\pm\sqrt D}{2a}\)</div>
+            <div class="cond">при \(D\ge0\)</div>
+        </div>
+        <div class="prop">
+            <div class="label">\(D&gt;0\)</div>
+            <div class="f">два разных корня</div>
+            <div class="cond">\(\sqrt D\) — число</div>
+        </div>
+        <div class="prop">
+            <div class="label">\(D=0\)</div>
+            <div class="f">один корень</div>
+            <div class="cond">\(x=-\dfrac{b}{2a}\)</div>
+        </div>
+        <div class="prop">
+            <div class="label">\(D&lt;0\)</div>
+            <div class="f">корней нет</div>
+            <div class="cond">\(\sqrt D\) не существует</div>
+        </div>
+        <div class="prop">
+            <div class="label">Чётный \(b\)</div>
+            <div class="f">\(D_1=\left(\dfrac b2\right)^2-ac\)</div>
+            <div class="cond">удобно при \(b=2k\)</div>
+        </div>
+    </div>
+
+    <div class="warn">
+        <b>Ловушка.</b> В формулу корней подставляй \(b\) <u>вместе со знаком</u>: если \(b=-7\), то \(-b=7\).
+        И не теряй \(2a\) в знаменателе.
+    </div>
+
+    <div class="sub p"><span class="tag">Порядок действий</span><span class="line"></span></div>
+
+    <div class="flow">
+        <div class="node"><div class="h">Шаг 1</div>Приведи к виду \(ax^2+bx+c=0\), выпиши \(a,b,c\)</div>
+        <div class="arr">→</div>
+        <div class="node"><div class="h">Шаг 2</div>Посчитай \(D=b^2-4ac\)</div>
+        <div class="arr">→</div>
+        <div class="node"><div class="h">Шаг 3</div>Определи число корней по знаку \(D\)</div>
+        <div class="arr">→</div>
+        <div class="node"><div class="h">Шаг 4</div>Подставь в формулу корней</div>
+    </div>
+
+    <div class="sub o"><span class="tag">Разобранные примеры</span><span class="line"></span></div>
+
+    <div class="example">
+        <div class="tagx">Пример 1 — \(D&gt;0\)</div>
+        \(2x^2-5x+2=0\)<br>
+        \(D=25-16=9,\;\sqrt D=3\).<br>
+        \(x_{1,2}=\dfrac{5\pm3}{4}\;\Rightarrow\;x_1=2,\;x_2=\dfrac12\).<br>
+        <span class="ans">Ответ: \(x_1=2;\;x_2=\tfrac12\)</span>
+    </div>
+
+    <div class="example">
+        <div class="tagx">Пример 2 — \(D=0\)</div>
+        \(x^2-6x+9=0\)<br>
+        \(D=36-36=0\).<br>
+        \(x=\dfrac{6}{2}=3\).<br>
+        <span class="ans">Ответ: \(x=3\)</span>
+    </div>
+
+    <div class="example">
+        <div class="tagx">Пример 3 — \(D&lt;0\)</div>
+        \(3x^2+x+2=0\)<br>
+        \(D=1-24=-23&lt;0\).<br>
+        <span class="ans">Ответ: корней нет</span>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  ПОДТЕМА 3 — ТЕОРЕМА ВИЕТА                                     -->
+<!-- ============================================================ -->
+
+<div class="card orange">
+    <h2><span class="badge orange">Подтема 3</span> Теорема Виета и приведённое уравнение</h2>
+
+    <div class="goal orange">
+        <div class="icon">?</div>
+        <div class="txt">
+            <div class="lbl">Что мы делаем и зачем</div>
+            <div class="what">Для приведённого уравнения \(x^2+px+q=0\) находим корни без дискриминанта — подбором.</div>
+            <div class="why">Если \(x_1,x_2\) — корни, то \(x_1+x_2=-p\), \(x_1x_2=q\). Часто это быстрее, чем считать \(D\), особенно когда корни целые.</div>
+        </div>
+    </div>
+
+    <div class="sub o"><span class="tag">Формулы</span><span class="line"></span></div>
+
+    <div class="props">
+        <div class="prop hi">
+            <div class="label">Приведённое</div>
+            <div class="f">\(x^2+px+q=0\)</div>
+            <div class="cond">\(a=1\)</div>
+        </div>
+        <div class="prop hi">
+            <div class="label">Сумма корней</div>
+            <div class="f">\(x_1+x_2=-p\)</div>
+            <div class="cond">противоположный \(p\)</div>
+        </div>
+        <div class="prop hi">
+            <div class="label">Произведение</div>
+            <div class="f">\(x_1x_2=q\)</div>
+            <div class="cond">свободный член</div>
+        </div>
+        <div class="prop">
+            <div class="label">Для общего вида</div>
+            <div class="f">\(x_1+x_2=-\dfrac ba,\;x_1x_2=\dfrac ca\)</div>
+            <div class="cond">\(ax^2+bx+c=0\)</div>
+        </div>
+    </div>
+
+    <div class="warn">
+        <b>Ловушка.</b> Виета работает только когда корни существуют (\(D\ge0\)). Если \(D&lt;0\) — подбирать нечего.
+        И следи за знаком: сумма равна \(-p\), а не \(p\).
+    </div>
+
+    <div class="sub o"><span class="tag">Как подбираем</span><span class="line"></span></div>
+
+    <div class="flow">
+        <div class="node"><div class="h">Шаг 1</div>Приведи уравнение к виду \(x^2+px+q=0\)</div>
+        <div class="arr">→</div>
+        <div class="node"><div class="h">Шаг 2</div>Выпиши сумму \(=-p\) и произведение \(=q\)</div>
+        <div class="arr">→</div>
+        <div class="node"><div class="h">Шаг 3</div>Подбери два числа по делителям \(q\)</div>
+        <div class="arr">→</div>
+        <div class="node"><div class="h">Шаг 4</div>Проверь сумму и запиши ответ</div>
+    </div>
+
+    <div class="sub o"><span class="tag">Разобранные примеры</span><span class="line"></span></div>
+
+    <div class="example">
+        <div class="tagx">Пример 1</div>
+        \(x^2-7x+12=0\)<br>
+        \(x_1+x_2=7,\;x_1x_2=12\;\Rightarrow\;3\) и \(4\).<br>
+        <span class="ans">Ответ: \(x_1=3;\;x_2=4\)</span>
+    </div>
+
+    <div class="example">
+        <div class="tagx">Пример 2 — \(q&lt;0\)</div>
+        \(x^2+2x-15=0\)<br>
+        \(x_1+x_2=-2,\;x_1x_2=-15\;\Rightarrow\;-5\) и \(3\).<br>
+        <span class="ans">Ответ: \(x_1=-5;\;x_2=3\)</span>
+    </div>
+
+    <div class="example">
+        <div class="tagx">Пример 3 — общий вид</div>
+        \(2x^2-9x+4=0\)<br>
+        \(D=81-32=49\), корни \(x_{1,2}=\dfrac{9\pm7}{4}\;\Rightarrow\;4\) и \(\dfrac12\).<br>
+        Проверка Виета: \(4+\tfrac12=\tfrac92=-\dfrac{-9}{2}\), \(4\cdot\tfrac12=2=\dfrac42\).<br>
+        <span class="ans">Ответ: \(x_1=4;\;x_2=\tfrac12\)</span>
+    </div>
+</div>
+
+</div>
+</body>
+</html>
