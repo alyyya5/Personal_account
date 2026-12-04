@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Теория | Треугольники и Степени</title>
+
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+            options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #eef3fa;
+            --card-bg: #ffffff;
+            --text-main: #0b1e33;
+            --text-secondary: #5e6f8c;
+            --accent-blue: #1d6f9c;
+            --accent-green: #1a8a5a;
+            --accent-red: #c0392b;
+            --accent-orange: #d48a3a;
+            --accent-purple: #7c3aed;
+            --border-light: #d0ddea;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+            background: linear-gradient(160deg, #eef3fa 0%, #e3ecf7 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 30px 16px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #eef2f7;
+        }
+
+        h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+        .subtitle { font-size: 15px; color: var(--text-secondary); }
+
+        .tags {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 40px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: #dce5f2;
+            color: #1d3a66;
+        }
+        .tag.green { background: #d5f2e3; color: var(--accent-green); }
+        .tag.purple { background: #ede9fe; color: var(--accent-purple); }
+
+        .section { margin-bottom: 38px; }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eef2f7;
+        }
+        .section-num {
+            background: var(--accent-blue);
+            color: white;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .section-title { font-size: 19px; font-weight: 700; }
+        .section-desc { font-size: 13px; color: var(--text-secondary); margin-left: auto; font-style: italic; }
+
+        .theory-card {
+            background: #fafcff;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            border: 2px solid #e6edf6;
+            margin-bottom: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .theory-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .theory-card h3 {
+            color: var(--accent-blue);
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .theory-card h3.purple { color: var(--accent-purple); }
+        .theory-card h3.green { color: var(--accent-green); }
+
+        .formula-box {
+            background: #eef3fa;
+            border-left: 4px solid var(--accent-blue);
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+            font-size: 1.05em;
+            text-align: center;
+            color: var(--text-main);
+        }
+        .formula-box.purple { border-left-color: var(--accent-purple); background: #f5f3ff; }
+        .formula-box.green { border-left-color: var(--accent-green); background: #f0fdf4; }
+
+        .definition-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+        .definition-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .definition-list li::before {
+            content: "•";
+            color: var(--accent-blue);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .footer-note {
+            margin-top: 30px; padding-top: 16px;
+            border-top: 2px solid #eef2f7;
+            font-size: 13px; color: var(--text-secondary);
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 22px 18px; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .section-desc { margin-left: 0; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>📚 Теоретический справочник</h1>
+            <div class="subtitle">Признаки равенства треугольников · Степени</div>
+            <div class="tags">
+                <span class="tag green">Геометрия</span>
+                <span class="tag purple">Алгебра</span>
+            </div>
+        </header>
+
+        <!-- ==================== БЛОК 1: ГЕОМЕТРИЯ ==================== -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">1</div>
+                <div class="section-title">Признаки равенства треугольников</div>
+                <div class="section-desc">Второй и третий признаки</div>
+            </div>
+
+            <div class="theory-card">
+                <h3 class="green">📐 Второй признак равенства треугольников</h3>
+                <p>Если <strong>сторона и два прилежащих к ней угла</strong> одного треугольника соответственно равны стороне и двум прилежащим к ней углам другого треугольника, то такие треугольники равны.</p>
+                <div class="formula-box green">
+                    Дано: \(\triangle ABC\) и \(\triangle A_1B_1C_1\)<br>
+                    Если \(AC = A_1C_1\), \(\angle A = \angle A_1\) и \(\angle C = \angle C_1\),<br>
+                    то \(\triangle ABC = \triangle A_1B_1C_1\).
+                </div>
+                <p style="font-size: 0.95em; color: var(--text-secondary); margin-top: 12px;">
+                    Этот признак также называют признаком равенства по стороне и двум прилежащим углам.
+                </p>
+            </div>
+
+            <div class="theory-card">
+                <h3 class="purple">📏 Третий признак равенства треугольников</h3>
+                <p>Если <strong>три стороны</strong> одного треугольника соответственно равны трем сторонам другого треугольника, то такие треугольники равны.</p>
+                <div class="formula-box purple">
+                    Дано: \(\triangle ABC\) и \(\triangle A_1B_1C_1\)<br>
+                    Если \(AB = A_1B_1\), \(BC = B_1C_1\) и \(AC = A_1C_1\),<br>
+                    то \(\triangle ABC = \triangle A_1B_1C_1\).
+                </div>
+                <p style="font-size: 0.95em; color: var(--text-secondary); margin-top: 12px;">
+                    Этот признак также называют признаком равенства по трем сторонам (или признаком «жесткости» треугольника).
+                </p>
+            </div>
+        </div>
+
+        <!-- ==================== БЛОК 2: СТЕПЕНИ ==================== -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">2</div>
+                <div class="section-title">Степень с натуральным показателем</div>
+                <div class="section-desc">Определение и запись</div>
+            </div>
+
+            <div class="theory-card">
+                <h3>🔢 Определение степени</h3>
+                <p><strong>Степенью</strong> числа \(a\) с натуральным показателем \(n\), большим 1, называется произведение \(n\) множителей, каждый из которых равен \(a\).</p>
+                <div class="formula-box">
+                    \[a^n = \underbrace{a \cdot a \cdot \dots \cdot a}_{n \text{ раз}}\]
+                </div>
+                <ul class="definition-list">
+                    <li>Число \(a\) называется <strong>основанием степени</strong>.</li>
+                    <li>Натуральное число \(n\) называется <strong>показателем степени</strong>.</li>
+                    <li>Степенью числа \(a\) с показателем 1 называется само число \(a\): \(a^1 = a\).</li>
+                </ul>
+                <div class="formula-box" style="margin-top: 16px; text-align: left; font-size: 1em;">
+                    <strong>Примеры записи:</strong><br>
+                    • \(7 \cdot 7 \cdot 7 = 7^3\) (читается: «семь в третьей степени»)<br>
+                    • \(x \cdot x \cdot x \cdot x = x^4\) (читается: «икс в четвёртой степени»)
+                </div>
+            </div>
+
+            <div class="theory-card">
+                <h3 class="purple">📝 Чтение алгебраических выражений</h3>
+                <p>Порядок слов в названии выражения определяет порядок выполнения действий при его записи.</p>
+                
+                <div style="margin-top: 16px;">
+                    <p><strong>1. Сумма квадратов</strong> чисел \(a\) и \(b\):</p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em; margin-bottom: 8px;">Сначала каждое число возводится в квадрат, затем результаты складываются.</p>
+                    <div class="formula-box purple">\(a^2 + b^2\)</div>
+                </div>
+
+                <div style="margin-top: 16px;">
+                    <p><strong>2. Квадрат суммы</strong> чисел \(a\) и \(b\):</p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em; margin-bottom: 8px;">Сначала числа складываются, затем вся сумма возводится в квадрат.</p>
+                    <div class="formula-box purple">\((a + b)^2\)</div>
+                </div>
+
+                <div style="margin-top: 16px;">
+                    <p><strong>3. Разность кубов</strong> чисел \(a\) и \(b\):</p>
+                    <p style="color: var(--text-secondary); font-size: 0.9em; margin-bottom: 8px;">Сначала каждое число возводится в куб, затем из первого результата вычитается второй.</p>
+                    <div class="formula-box purple">\(a^3 - b^3\)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <span>📌 Справочный материал для изучения темы</span>
+        </div>
+    </div>
+
+</body>
+</html>
