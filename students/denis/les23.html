@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теория | Вероятность, Степени и Работа</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #0b1a33 0%, #1d2f4a 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 30px 20px;
+            min-height: 100vh;
+            color: #0b1a33;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 28px;
+            padding: 26px 30px;
+            margin-bottom: 26px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+            border-left: 8px solid #2a6fdb;
+        }
+        .card.pink { border-left-color: #ec4899; }
+        .card.green { border-left-color: #06d6a0; }
+        .card.purple { border-left-color: #7c4dff; }
+        .card.orange { border-left-color: #f5a623; }
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .card h2 .badge {
+            background: #2a6fdb;
+            color: white;
+            font-size: 0.95rem;
+            padding: 0 16px;
+            border-radius: 40px;
+            line-height: 2;
+        }
+        .card h2 .badge.pink { background: #ec4899; }
+        .card h2 .badge.green { background: #06d6a0; color: #0b1a33; }
+        .card h2 .badge.purple { background: #7c4dff; }
+        .card h2 .badge.orange { background: #f5a623; color: #0b1a33; }
+        .card p, .card li { line-height: 1.75; color: #2c3e5a; font-size: 1.02rem; }
+        .card ul, .card ol { margin: 12px 0 8px 22px; }
+        .card li { margin-bottom: 6px; }
+
+        .formula-box {
+            background: #eef4ff;
+            border: 2px solid #2a6fdb;
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin: 14px 0;
+            text-align: center;
+            font-size: 1.08rem;
+            font-weight: 500;
+            line-height: 2;
+        }
+        .example-box {
+            background: #fcf3e0;
+            border-left: 6px solid #e8b84b;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+        .example-box strong { color: #b47d2a; }
+        .note-box {
+            background: #f0f7f0;
+            border-left: 6px solid #06d6a0;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.75;
+            font-size: 1rem;
+        }
+        .note-box strong { color: #059669; }
+        .define-box {
+            background: #fdf2f8;
+            border-left: 6px solid #ec4899;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        .define-box strong { color: #be185d; }
+
+        .section-divider {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.15);
+            padding: 8px 0 18px;
+            letter-spacing: 6px;
+        }
+        .mini-divider {
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #7c4dff;
+            padding: 4px 0 8px;
+            letter-spacing: 3px;
+        }
+        .highlight { background: #fff3d6; padding: 2px 6px; border-radius: 6px; }
+
+        @media print {
+            body { background: white; padding: 10px; }
+            .card { box-shadow: none !important; break-inside: avoid; }
+            .section-divider { color: #ccc; }
+        }
+        @media (max-width: 500px) {
+            .card { padding: 16px; }
+            .card h2 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="section-divider">✦ ТЕОРИЯ ДЛЯ ДОМАШНЕГО ЗАДАНИЯ ✦</div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 1. ВЕРОЯТНОСТЬ                                      -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ АЛГЕБРА · ВЕРОЯТНОСТЬ ◆</div>
+
+    <div class="card orange">
+        <h2><span class="badge orange">§1</span> Классическое определение вероятности</h2>
+
+        <div class="define-box">
+            <strong>Определение.</strong> Вероятность события \(A\) равна отношению числа благоприятных исходов \(m\) к общему числу равновозможных исходов \(n\):
+        </div>
+
+        <div class="formula-box">
+            \(P(A) = \dfrac{m}{n}\)
+        </div>
+
+        <div class="note-box">
+            <strong>Свойства вероятности:</strong>
+            <ul style="margin-top:6px;">
+                <li>Всегда \(0 \le P(A) \le 1\)</li>
+                <li>Вероятность не может быть больше 1 или меньше 0</li>
+            </ul>
+        </div>
+
+        <div class="example-box">
+            <strong>Пример-схема (похоже на задачи с билетами).</strong><br>
+            Всего билетов \(n = 60\). Из них выучили \(m = 24\).<br>
+            Вероятность вытянуть выученный билет: \(P = \frac{24}{60} = 0{,}4\).
+        </div>
+    </div>
+
+    <div class="card green">
+        <h2><span class="badge green">§2</span> Как решать задачи на жеребьёвку</h2>
+
+        <p>В задачах с порядком выступлений важно понимать: порядковый номер (первый, десятый, тринадцатый) <strong>не имеет значения</strong>. Жеребьёвка — это случайный выбор, у всех участников шансы равны.</p>
+
+        <div class="formula-box">
+            \(P = \dfrac{\text{Количество нужных участников}}{\text{Общее количество участников}}\)
+        </div>
+
+        <div class="example-box">
+            <strong>Пример-схема (похоже на задачи со спортсменами).</strong><br>
+            Всего 40 спортсменов. Из них 6 из Аргентины.<br>
+            Нас спрашивают: "Какова вероятность, что тринадцатым будет аргентинец?"<br>
+            Это то же самое, что "Какова вероятность, что случайно выбранный спортсмен — аргентинец?".<br>
+            \(P = \frac{6}{40} = 0{,}15\).
+        </div>
+
+        <div class="note-box">
+            <strong>Лайфхак:</strong> если в задаче спрашивают "какова вероятность, что <em>первым/десятым/двадцатым</em> будет кто-то из какой-то группы", просто игнорируйте число. Считайте, что выбирают случайного человека из всех. Ответ не изменится.
+        </div>
+    </div>
+
+    <div class="card pink">
+        <h2><span class="badge pink">§3</span> Комбинированные задачи (доклады)</h2>
+
+        <p>В задачах на конференции нужно сначала <strong>найти общее число участников</strong>, а потом применить формулу.</p>
+
+        <div class="example-box">
+            <strong>Пример-схема (похоже на задачу с докладами).</strong><br>
+            Учёные: 5 из Австрии + 4 из Германии + 6 из Сербии.<br>
+            Всего: \(5 + 4 + 6 = 15\) человек.<br>
+            Вероятность, что доклад будет из Сербии: \(P = \frac{6}{15} = 0{,}4\).
+        </div>
+
+        <div class="note-box">
+            <strong>Внимание:</strong> в задачах иногда спрашивают вероятность того, что доклад будет <em>не</em> из какой-то страны. Тогда нужно сначала найти вероятность нужной, а потом вычесть из 1.<br>
+            \(P(\text{не}) = 1 - P(\text{да})\).
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 2. СТЕПЕНИ                                          -->
+    <!-- ============================================================ -->
+
+    <div class="section-divider">✦ АЛГЕБРА · СТЕПЕНИ ✦</div>
+
+    <div class="mini-divider">◆ СВОЙСТВА СТЕПЕНЕЙ ◆</div>
+
+    <div class="card purple">
+        <h2><span class="badge purple">§4</span> Основные свойства степеней</h2>
+
+        <div class="formula-box">
+            <strong>1. Умножение:</strong><br>
+            \(a^m \cdot a^n = a^{m+n}\)
+        </div>
+
+        <div class="formula-box">
+            <strong>2. Деление:</strong><br>
+            \(\dfrac{a^m}{a^n} = a^{m-n}\)
+        </div>
+
+        <div class="formula-box">
+            <strong>3. Степень в степени:</strong><br>
+            \((a^m)^n = a^{m \cdot n}\)
+        </div>
+
+        <div class="formula-box">
+            <strong>4. Степень произведения:</strong><br>
+            \((ab)^n = a^n \cdot b^n\)
+        </div>
+
+        <div class="note-box">
+            <strong>Важно при работе с дробями:</strong>
+            <ul style="margin-top:6px;">
+                <li>Если основание не совпадает, но его можно привести к другому: \(9 = 3^2\), \(27 = 3^3\), \(16 = 2^4\), \(64 = 2^6\), \(4 = 2^2\).</li>
+                <li>Например, \(\dfrac{3^{9}}{9^{2}} = \dfrac{3^9}{(3^2)^2} = \dfrac{3^9}{3^4} = 3^5\).</li>
+            </ul>
+        </div>
+
+        <div class="example-box">
+            <strong>Пример-схема (похоже на задачу с основанием 2).</strong><br>
+            \(\dfrac{(2^{16})^5}{2^{74}}\).<br>
+            Сначала возводим в степень: \((2^{16})^5 = 2^{80}\).<br>
+            Затем делим: \(\dfrac{2^{80}}{2^{74}} = 2^{80-74} = 2^6 = 64\).
+        </div>
+    </div>
+
+    <div class="card green">
+        <h2><span class="badge green">§5</span> Работа с разными основаниями</h2>
+
+        <p>Если основания разные (например, 14 и 2), их нужно разложить на простые множители.</p>
+
+        <div class="note-box">
+            <strong>Например:</strong> \(14 = 2 \cdot 7\).<br>
+            Тогда \(14^n = 2^n \cdot 7^n\).
+        </div>
+
+        <div class="example-box">
+            <strong>Пример-схема.</strong> \(\dfrac{14^6 \cdot 7^{-5}}{2^4}\).<br>
+            \(14^6 = (2 \cdot 7)^6 = 2^6 \cdot 7^6\).<br>
+            Получаем: \(\dfrac{2^6 \cdot 7^6 \cdot 7^{-5}}{2^4} = 2^{6-4} \cdot 7^{6-5} = 2^2 \cdot 7^1 = 4 \cdot 7 = 28\).
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 3. РАБОТА                                           -->
+    <!-- ============================================================ -->
+
+    <div class="section-divider">✦ АЛГЕБРА · СОВМЕСТНАЯ РАБОТА ✦</div>
+
+    <div class="mini-divider">◆ ЗАДАЧИ НА РАБОТУ ◆</div>
+
+    <div class="card">
+        <h2><span class="badge">§6</span> Как решать задачи на работу</h2>
+
+        <p>Вся работа принимается за <strong>1</strong>. Производительность — это часть работы, выполняемая за 1 единицу времени.</p>
+
+        <div class="formula-box">
+            <strong>Производительность = \(\dfrac{1}{\text{Время}}\)</strong><br><br>
+            <em>При совместной работе производительности складываются.</em>
+        </div>
+
+        <div class="example-box">
+            <strong>Пример-схема (похоже на задачу с грядками).</strong><br>
+            Настя одна пропалывает за 42 минуты. Её производительность: \(\frac{1}{42}\) грядки в минуту.<br>
+            Вместе с Катей они делают за 24 минуты. Их общая производительность: \(\frac{1}{24}\).<br>
+            Найдём производительность Кати: \(\frac{1}{24} - \frac{1}{42}\).<br>
+            Приводим к общему знаменателю (168): \(\frac{7}{168} - \frac{4}{168} = \frac{3}{168} = \frac{1}{56}\).<br>
+            Значит, Катя одна справится за <strong>56 минут</strong>.
+        </div>
+
+        <div class="note-box">
+            <strong>Если в задаче несколько насосов/труб:</strong><br>
+            Сложите все их производительности и найдите общее время по формуле:<br>
+            \(t_{\text{общ}} = \dfrac{1}{\frac{1}{t_1} + \frac{1}{t_2} + \frac{1}{t_3}}\).
+        </div>
+    </div>
+
+    <div class="card orange">
+        <h2><span class="badge orange">§7</span> Задачи на производительность с разницей</h2>
+
+        <p>В этих задачах производительности не даны прямо, а известна разница (на сколько больше/меньше).</p>
+
+        <div class="note-box">
+            <strong>Схема рассуждений:</strong>
+            <ul style="margin-top:6px;">
+                <li>Пусть производительность первого рабочего \(x\) деталей в час.</li>
+                <li>Тогда производительность второго: \(x - k\) (если он делает на \(k\) меньше).</li>
+                <li>Время первого: \(\frac{A}{x}\), время второго: \(\frac{A}{x-k}\) (где \(A\) — объём работы).</li>
+                <li>Используем условие: первый тратит на работу на \(T\) часов меньше.</li>
+            </ul>
+        </div>
+
+        <div class="formula-box">
+            \(\dfrac{A}{x-k} - \dfrac{A}{x} = T\)
+        </div>
+
+        <div class="note-box">
+            <strong>Важно:</strong> чтобы решить уравнение, нужно привести дроби к общему знаменателю, избавиться от него и решить квадратное уравнение. Обычно один корень бывает отрицательным, его отбрасывают (производительность не может быть отрицательной).
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
