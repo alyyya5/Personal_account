@@ -70,5 +70,29 @@
     "boardLink": "https://unidraw.io/app/board/a4cb443a4b6bb9813a7b?allow_guest=true",
     "hwStatus": "Не решено",
     "hwScore": null
+  },
+  {
+    "date": "2026-12-15",
+    "start": "17:00",
+    "end": "18:00",
+    "topic": "",
+    "material": "students/yaromir/les7.html",
+    "homework": "homework/yaromir/hw7.html",
+    "zoomLink": "https://telemost.yandex.ru/join#3deffd56-023c-4124-8308-067c9baf1611",
+    "boardLink": "https://unidraw.io/app/board/a4cb443a4b6bb9813a7b?allow_guest=true",
+    "hwStatus": "Не решено",
+    "hwScore": null
+  },
+  {
+    "date": "2026-12-22",
+    "start": "17:00",
+    "end": "18:00",
+    "topic": "",
+    "material": "students/yaromir/les8.html",
+    "homework": "homework/yaromir/hw8.html",
+    "zoomLink": "https://telemost.yandex.ru/join#3deffd56-023c-4124-8308-067c9baf1611",
+    "boardLink": "https://unidraw.io/app/board/a4cb443a4b6bb9813a7b?allow_guest=true",
+    "hwStatus": "Не решено",
+    "hwScore": null
   }
 ]
