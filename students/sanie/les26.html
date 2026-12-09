@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теория | Свойства степеней</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #0b1a33 0%, #1d2f4a 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 30px 20px;
+            min-height: 100vh;
+            color: #0b1a33;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 28px;
+            padding: 26px 30px;
+            margin-bottom: 26px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+            border-left: 8px solid #2a6fdb;
+        }
+        .card.pink { border-left-color: #ec4899; }
+        .card.green { border-left-color: #06d6a0; }
+        .card.purple { border-left-color: #7c4dff; }
+        .card.orange { border-left-color: #f5a623; }
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .card h2 .badge {
+            background: #2a6fdb;
+            color: white;
+            font-size: 0.95rem;
+            padding: 0 16px;
+            border-radius: 40px;
+            line-height: 2;
+        }
+        .card h2 .badge.pink { background: #ec4899; }
+        .card h2 .badge.green { background: #06d6a0; color: #0b1a33; }
+        .card h2 .badge.purple { background: #7c4dff; }
+        .card h2 .badge.orange { background: #f5a623; color: #0b1a33; }
+        .card p, .card li { line-height: 1.75; color: #2c3e5a; font-size: 1.02rem; }
+        .card ul, .card ol { margin: 12px 0 8px 22px; }
+        .card li { margin-bottom: 6px; }
+
+        .formula-box {
+            background: #eef4ff;
+            border: 2px solid #2a6fdb;
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin: 14px 0;
+            text-align: center;
+            font-size: 1.08rem;
+            font-weight: 500;
+            line-height: 2;
+        }
+        .note-box {
+            background: #f0f7f0;
+            border-left: 6px solid #06d6a0;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.75;
+            font-size: 1rem;
+        }
+        .note-box strong { color: #059669; }
+        .define-box {
+            background: #fdf2f8;
+            border-left: 6px solid #ec4899;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        .define-box strong { color: #be185d; }
+
+        .section-divider {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.15);
+            padding: 8px 0 18px;
+            letter-spacing: 6px;
+        }
+        .mini-divider {
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #7c4dff;
+            padding: 4px 0 8px;
+            letter-spacing: 3px;
+        }
+        .highlight { background: #fff3d6; padding: 2px 6px; border-radius: 6px; }
+
+        @media print {
+            body { background: white; padding: 10px; }
+            .card { box-shadow: none !important; break-inside: avoid; }
+            .section-divider { color: #ccc; }
+        }
+        @media (max-width: 500px) {
+            .card { padding: 16px; }
+            .card h2 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="section-divider">✦ АЛГЕБРА · СТЕПЕНИ ✦</div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 1. ОПРЕДЕЛЕНИЕ                                      -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ОСНОВЫ · ЧТО ЭТО ТАКОЕ ◆</div>
+
+    <div class="card pink">
+        <h2><span class="badge pink">§1</span> Что такое степень</h2>
+
+        <div class="define-box">
+            <strong>Определение.</strong> <em>Степенью</em> числа \(a\) с натуральным показателем \(n\) называется произведение \(n\) одинаковых множителей, каждый из которых равен \(a\).
+        </div>
+
+        <div class="formula-box">
+            \(a^n = \underbrace{a \cdot a \cdot \ldots \cdot a}_{n \text{ раз}}\)
+        </div>
+
+        <p>Здесь \(a\) — <strong>основание степени</strong>, а \(n\) — <strong>показатель степени</strong>.</p>
+
+        <div class="note-box">
+            <strong>Важно:</strong> Свойства степеней работают при условии, что основания одинаковые.
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 2. СВОЙСТВА                                         -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ СВОЙСТВА · УМНОЖЕНИЕ И ДЕЛЕНИЕ ◆</div>
+
+    <div class="card green">
+        <h2><span class="badge green">§2</span> Основные свойства степеней</h2>
+
+        <div class="formula-box">
+            <strong>1. Умножение степеней с одинаковыми основаниями:</strong><br>
+            \(a^m \cdot a^n = a^{m+n}\)<br>
+            <em>(Показатели складываются, основание остаётся тем же).</em>
+        </div>
+
+        <div class="formula-box">
+            <strong>2. Деление степеней с одинаковыми основаниями:</strong><br>
+            \(\dfrac{a^m}{a^n} = a^{m-n}\)<br>
+            <em>(Из показателя числителя вычитается показатель знаменателя).</em>
+        </div>
+
+        <div class="formula-box">
+            <strong>3. Степень в степени:</strong><br>
+            \((a^m)^n = a^{m \cdot n}\)<br>
+            <em>(Показатели перемножаются).</em>
+        </div>
+
+        <div class="formula-box">
+            <strong>4. Степень произведения:</strong><br>
+            \((ab)^n = a^n \cdot b^n\)
+        </div>
+
+        <div class="formula-box">
+            <strong>5. Степень частного:</strong><br>
+            \(\left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}\)
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 3. ОСОБЫЕ СЛУЧАИ                                    -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ОСОБЫЕ СЛУЧАИ · НУЛЕВАЯ И ОТРИЦАТЕЛЬНАЯ СТЕПЕНЬ ◆</div>
+
+    <div class="card purple">
+        <h2><span class="badge purple">§3</span> Нулевая и отрицательная степень</h2>
+
+        <div class="formula-box">
+            <strong>Нулевая степень:</strong><br>
+            \(a^0 = 1\)<br>
+            <em>(при \(a \neq 0\)).</em>
+        </div>
+
+        <div class="formula-box">
+            <strong>Отрицательная степень:</strong><br>
+            \(a^{-n} = \dfrac{1}{a^n}\)<br>
+            <em>(при \(a \neq 0\)).</em>
+        </div>
+
+        <div class="note-box">
+            <strong>Лайфхак:</strong> если основание — дробь, её можно перевернуть, поменяв знак степени:
+            \(\left(\dfrac{a}{b}\right)^{-n} = \left(\dfrac{b}{a}\right)^n\).
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 4. ЗАПОМИНАЛКИ                                      -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ПОДСКАЗКИ · КАК ЗАПОМНИТЬ ◆</div>
+
+    <div class="card orange">
+        <h2><span class="badge orange">§4</span> Как не запутаться</h2>
+
+        <div class="note-box">
+            <strong>Умножение → сложение.</strong><br>
+            Когда мы перемножаем степени, показатели <span class="highlight">складываются</span>.
+        </div>
+
+        <div class="note-box">
+            <strong>Деление → вычитание.</strong><br>
+            Когда мы делим степени, показатели <span class="highlight">вычитаются</span>.
+        </div>
+
+        <div class="note-box">
+            <strong>Степень в степени → умножение.</strong><br>
+            Когда мы возводим степень в степень, показатели <span class="highlight">перемножаются</span>.
+        </div>
+
+        <div class="note-box">
+            <strong>Главное правило:</strong> свойства работают только тогда, когда <span class="highlight">основания одинаковые</span>. Если основания разные (например, \(2^3\) и \(3^2\)), их нельзя сложить или вычесть показатели.
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
