@@ -29,7 +29,7 @@ td input,td select{width:100%;min-width:90px}.t{min-width:260px}
 .ls-fin .btn-del{opacity:0.4; font-size:1.1rem; font-weight:bold; cursor:pointer; margin-left:auto; padding:0 4px;}
 .ls-fin .btn-del:hover{opacity:1; color:#d85c5c;}
 
-.month-res{display:flex; gap:20px; justify-content:center; margin: 15px 0; padding: 12px; background: #eef1fb; border-radius: 10px; border: 1px dashed #cfd6ea;}
+.month-res{display:flex; gap:20px; justify-content:center; margin: 15px 0; padding: 12px; background: #eef1fb; border-radius: 10px; border: 1px dashed #cfd6ea; flex-wrap:wrap;}
 .month-res div{font-weight:700; font-size:1.1rem; color:#3567c9; display:flex; flex-direction:column; align-items:center;}
 .month-res div span{font-size:0.85rem; color:#657087; font-weight:500; text-transform:uppercase; margin-bottom:2px;}
 </style></head><body><div class="w">
@@ -147,6 +147,7 @@ td input,td select{width:100%;min-width:90px}.t{min-width:260px}
        <div><span>Заработано за месяц</span><b id="mResPaid">0 ₽</b></div>
        <div><span>Отложено за месяц</span><b id="mResSaved">0 ₽</b> <button class="g" style="padding:4px 8px; font-size:0.75rem; margin-top:4px;" onclick="editSaved()">✎ Вписать</button></div>
        <div><span>Долг за месяц</span><b id="mResDebt" style="color:#d98a26;">0 ₽</b></div>
+       <div><span>Проведено уроков</span><b id="mResCount">0</b></div>
      </div>
 
      <p style="text-align:center; color:#657087; font-size:0.85rem; margin-top:-5px; margin-bottom:10px;">Кликните на урок, чтобы отметить оплату. Нажмите ✕, чтобы убрать урок из подсчета.</p>
@@ -388,6 +389,7 @@ function loadFinanceStats(){
 
   let paidMonth = 0, paidYear = 0, debtMonth = 0;
   let savedAllTime = 0;
+  let lessonsMonth = 0; // проведённые уроки за открытый месяц
 
   // Считаем общую отложенную сумму за всё время
   for(let k in finData.saved) {
@@ -411,6 +413,9 @@ function loadFinanceStats(){
       // Долг считаем только для прошедших дат открытого месяца
       if(m === viewMonth && l.date <= iso(now)) debtMonth += price;
     }
+
+    // Проведённые уроки за открытый месяц (дата <= сегодня)
+    if(m === viewMonth && l.date <= iso(now)) lessonsMonth++;
   });
 
   const savedView = finData.saved[viewMonth] || 0;
@@ -430,6 +435,7 @@ function loadFinanceStats(){
   $('#mResPaid').textContent = paidMonth + ' ₽';
   $('#mResSaved').textContent = savedView + ' ₽';
   $('#mResDebt').textContent = debtMonth + ' ₽';
+  $('#mResCount').textContent = lessonsMonth;
 }
 // --- КОНЕЦ БЛОКА ФИНАНСОВ ---
 
