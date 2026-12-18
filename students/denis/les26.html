@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теория | Построение сечений многогранников</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #0b1a33 0%, #1d2f4a 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 30px 20px;
+            min-height: 100vh;
+            color: #0b1a33;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 28px;
+            padding: 26px 30px;
+            margin-bottom: 26px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+            border-left: 8px solid #2a6fdb;
+        }
+        .card.pink { border-left-color: #ec4899; }
+        .card.green { border-left-color: #06d6a0; }
+        .card.purple { border-left-color: #7c4dff; }
+        .card.orange { border-left-color: #f5a623; }
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .card h2 .badge {
+            background: #2a6fdb;
+            color: white;
+            font-size: 0.95rem;
+            padding: 0 16px;
+            border-radius: 40px;
+            line-height: 2;
+        }
+        .card h2 .badge.pink { background: #ec4899; }
+        .card h2 .badge.green { background: #06d6a0; color: #0b1a33; }
+        .card h2 .badge.purple { background: #7c4dff; }
+        .card h2 .badge.orange { background: #f5a623; color: #0b1a33; }
+        .card p, .card li { line-height: 1.75; color: #2c3e5a; font-size: 1.02rem; }
+        .card ul, .card ol { margin: 12px 0 8px 22px; }
+        .card li { margin-bottom: 6px; }
+
+        .formula-box {
+            background: #eef4ff;
+            border: 2px solid #2a6fdb;
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin: 14px 0;
+            text-align: center;
+            font-size: 1.08rem;
+            font-weight: 500;
+            line-height: 2;
+        }
+        .example-box {
+            background: #fcf3e0;
+            border-left: 6px solid #e8b84b;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+        .example-box strong { color: #b47d2a; }
+        .note-box {
+            background: #f0f7f0;
+            border-left: 6px solid #06d6a0;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.75;
+            font-size: 1rem;
+        }
+        .note-box strong { color: #059669; }
+        .define-box {
+            background: #fdf2f8;
+            border-left: 6px solid #ec4899;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        .define-box strong { color: #be185d; }
+
+        .section-divider {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.15);
+            padding: 8px 0 18px;
+            letter-spacing: 6px;
+        }
+        .mini-divider {
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #7c4dff;
+            padding: 4px 0 8px;
+            letter-spacing: 3px;
+        }
+        .highlight { background: #fff3d6; padding: 2px 6px; border-radius: 6px; }
+
+        .step-list {
+            counter-reset: step;
+            list-style: none;
+            padding-left: 0;
+        }
+        .step-list li {
+            counter-increment: step;
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 14px;
+        }
+        .step-list li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 34px;
+            height: 34px;
+            background: #2a6fdb;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        @media print {
+            body { background: white; padding: 10px; }
+            .card { box-shadow: none !important; break-inside: avoid; }
+            .section-divider { color: #ccc; }
+        }
+        @media (max-width: 500px) {
+            .card { padding: 16px; }
+            .card h2 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="section-divider">✦ СТЕРЕОМЕТРИЯ · ПОСТРОЕНИЕ СЕЧЕНИЙ ✦</div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 1. ОПРЕДЕЛЕНИЕ                                      -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ОСНОВЫ · ЧТО ЭТО ТАКОЕ ◆</div>
+
+    <div class="card pink">
+        <h2><span class="badge pink">§1</span> Что такое сечение</h2>
+
+        <div class="define-box">
+            <strong>Определение.</strong> <em>Сечением</em> многогранника называется фигура, которая получается при пересечении многогранника с плоскостью.
+        </div>
+
+        <div class="note-box">
+            <strong>Ключевой факт:</strong> если две точки принадлежат одной грани, то через них можно провести прямую, и эта прямая будет лежать в плоскости этой грани.
+        </div>
+
+        <div class="note-box">
+            <strong>Главное правило:</strong> точки, лежащие в плоскости одной грани, соединяются <span class="highlight">прямой</span>; точки, лежащие в разных гранях, соединяются через <strong>дополнительные построения</strong>.
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 2. ОСНОВНЫЕ ПРАВИЛА                                 -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ПРАВИЛА · С ЧЕГО НАЧАТЬ ◆</div>
+
+    <div class="card green">
+        <h2><span class="badge green">§2</span> Базовые правила построения</h2>
+
+        <ol class="step-list">
+            <li><strong>Найди две точки сечения, лежащие в одной грани.</strong> Соедини их отрезком.</li>
+            <li><strong>Если точек в одной грани только одна,</strong> нужны дополнительные построения (например, найти точку пересечения плоскости сечения с продолжением ребра).</li>
+            <li><strong>Все линии сечения должны лежать в соответствующих гранях.</strong> Нельзя соединять точки, которые не лежат в одной грани.</li>
+            <li><strong>Если сечение пересекает противоположные грани,</strong> то линии пересечения будут параллельны (если грани параллельны).</li>
+        </ol>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 3. МЕТОДЫ                                           -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ МЕТОДЫ · КАК СТРОИТЬ ◆</div>
+
+    <div class="card orange">
+        <h2><span class="badge orange">§3</span> Метод следов и метод параллельных прямых</h2>
+
+        <div class="note-box">
+            <strong>Метод следов:</strong>
+            <ul style="margin-top:6px;">
+                <li>Находят след плоскости сечения на одной из плоскостей граней.</li>
+                <li>Через этот след и точки пересечения строят линии на других гранях.</li>
+                <li>Часто используется, когда плоскости граней параллельны друг другу.</li>
+            </ul>
+        </div>
+
+        <div class="note-box">
+            <strong>Метод параллельных прямых:</strong>
+            <ul style="margin-top:6px;">
+                <li>Если сечение пересекает две параллельные грани, то линии пересечения в этих гранях <strong>параллельны</strong>.</li>
+                <li>Это позволяет строить сечение без дополнительных точек.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 4. ПОШАГОВЫЙ АЛГОРИТМ                               -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ АЛГОРИТМ · ПОШАГОВЫЙ ПЛАН ◆</div>
+
+    <div class="card purple">
+        <h2><span class="badge purple">§4</span> Как построить сечение</h2>
+
+        <ol class="step-list">
+            <li><strong>Отметь заданные точки</strong> на рёбрах многогранника.</li>
+            <li><strong>Соедини точки, лежащие в одной грани.</strong> Это даст первые стороны сечения.</li>
+            <li><strong>Найди след</strong> — линию пересечения плоскости сечения с продолжением ребра или с другой гранью.</li>
+            <li><strong>Используй параллельность</strong> противоположных граней (если они параллельны, то линии в них параллельны).</li>
+            <li><strong>Замкни сечение</strong> — соедини оставшиеся точки с уже полученными.</li>
+            <li><strong>Проверь:</strong> линии сечения не должны выходить за пределы граней. Если вышли — ищи точку пересечения с продолжением.</li>
+        </ol>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 5. ПРИМЕРЫ                                          -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ПРИМЕРЫ · КАК ЭТО ВЫГЛЯДИТ ◆</div>
+
+    <div class="card">
+        <h2><span class="badge">§5</span> Построение на примере куба</h2>
+
+        <div class="example-box">
+            <strong>Задача.</strong> Постройте сечение куба \(ABCDA_1B_1C_1D_1\) плоскостью, проходящей через точки \(A\), \(C\) и \(B_1\).<br><br>
+            <strong>Решение:</strong><br>
+            1) Соединяем \(A\) и \(C\) — это диагональ грани \(ABCD\).<br>
+            2) Соединяем \(A\) и \(B_1\) — это диагональ грани \(AA_1B_1B\).<br>
+            3) Соединяем \(C\) и \(B_1\) — это диагональ грани \(BCC_1B_1\).<br>
+            <strong>Получаем треугольник \(AB_1C\) — это и есть сечение.</strong>
+        </div>
+
+        <div class="note-box">
+            <strong>Совет:</strong> если в сечении получается многоугольник с числом сторон больше 3, проверь, что все линии соединения лежат в соответствующих гранях. Часто сложности возникают именно с соединением точек из разных граней.
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
