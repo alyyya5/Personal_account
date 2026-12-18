@@ -261,7 +261,8 @@
     "zoomLink": "https://telemost.yandex.ru/j/06479315776352",
     "boardLink": "https://miro.com/app/board/uXjVEVAX8BY=/?share_link_id=390782252344",
     "hwStatus": "Не решено",
-    "hwScore": null
+    "hwScore": null,
+    "noMaterial": true
   },
   {
     "date": "2026-12-11",
@@ -273,7 +274,8 @@
     "zoomLink": "https://telemost.yandex.ru/j/06479315776352",
     "boardLink": "https://miro.com/app/board/uXjVEVAX8BY=/?share_link_id=390782252344",
     "hwStatus": "Не решено",
-    "hwScore": null
+    "hwScore": null,
+    "noMaterial": true
   },
   {
     "date": "2026-12-16",
