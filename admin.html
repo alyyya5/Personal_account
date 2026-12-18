@@ -188,6 +188,8 @@ async function init(){
   {id:'sanie',name:'Сание',aliases:['сание','sanie'],password:'1122'}];
   await put('config/students.json',students,'create students.json');msg('Создан students.json')}
  if(!students.some(x=>x.role==='teacher')){students.unshift({id:'alina',name:'Алина',role:'teacher',aliases:['алина','alina'],password:'1111'});await put('config/students.json',students,'add teacher')}
+ // По умолчанию showHomework = true у всех, если не задано
+ students.forEach(s=>{ if(s.role!=='teacher' && s.showHomework===undefined) s.showHomework=true; });
  $('#setup').style.display='none';$('#app').style.display='block';renderStudents();loadIssues();setInterval(loadIssues,60000)}
 
 function preview(i){sessionStorage.setItem('preview',students[i].id);location.href='index.html'}
@@ -445,16 +447,17 @@ function tab(n){
   if(n==6) loadFinance();
 }
 function renderStudents(){
- $('#stT').innerHTML='<tr><th>Имя</th><th>id</th><th>Пароль</th><th>Расписание</th><th></th></tr>'+students.map((s,i)=>s.role==='teacher'?'':`<tr><td><input value="${esc(s.name)}" onchange="students[${i}].name=this.value;saveSt()"></td><td>${esc(s.id)}</td>
+ $('#stT').innerHTML='<tr><th>Имя</th><th>id</th><th>Пароль</th><th>Расписание</th><th>ДЗ</th><th></th></tr>'+students.map((s,i)=>s.role==='teacher'?'':`<tr><td><input value="${esc(s.name)}" onchange="students[${i}].name=this.value;saveSt()"></td><td>${esc(s.id)}</td>
  <td><input value="${esc(s.password)}" onchange="students[${i}].password=this.value;saveSt()"></td>
  <td><input class="t" value="${esc(fmtSch(s))}" onchange="setSch(${i},this.value)"></td>
+ <td style="text-align:center"><input type="checkbox" style="width:auto;min-width:0" ${s.showHomework!==false?'checked':''} onchange="students[${i}].showHomework=this.checked;saveSt()" title="Показывать страницу «Домашки»"></td>
  <td><button class="g" onclick="preview(${i})">👁 Как ученик</button> <button class="r" onclick="rmStudent(${i})">Удалить</button></td></tr>`).join('')}
 async function saveSt(){try{await put('config/students.json',students,'update students');msg('✅ Сохранено')}catch(e){msg('❌ '+e.message)}}
 async function addStudent(){
  const name=$('#nName').value.trim(),id=$('#nId').value.trim().toLowerCase(),password=$('#nPass').value.trim();
  if(!name||!/^[a-z0-9_]+$/.test(id)||!password)return msg('Заполните имя, id (латиница) и пароль');
  if(students.some(s=>s.id===id))return msg('Такой id уже есть');
- try{students.push({id,name,aliases:[name.toLowerCase(),id],password});
+ try{students.push({id,name,aliases:[name.toLowerCase(),id],password,showHomework:true});
   await put('config/'+id+'.json',[],'add '+id);await put('config/'+id+'_tests.json',[],'add tests '+id);
   await saveSt();renderStudents();['#nName','#nId','#nPass'].forEach(s=>$(s).value='')}catch(e){msg('❌ '+e.message)}}
 async function rmStudent(i){const s=students[i];
@@ -467,10 +470,12 @@ async function pick(id){cur=id;if(!id){lessons=[];return renderLessons()}
 const K=['date','start','end','topic','material','homework','zoomLink','boardLink'];
 function renderLessons(){
  lessons.sort((a,b)=>a.date.localeCompare(b.date));
- $('#lsT').innerHTML='<tr><th>Дата</th><th>С</th><th>До</th><th>Тема</th><th>Материал</th><th>Домашка</th><th>Звонок</th><th>Доска</th><th>Статус ДЗ</th><th>Балл</th><th></th></tr>'+
+ $('#lsT').innerHTML='<tr><th>Дата</th><th>С</th><th>До</th><th>Тема</th><th>Материал</th><th>Домашка</th><th>Звонок</th><th>Доска</th><th>Статус ДЗ</th><th>Балл</th><th>Без ДЗ</th><th>Без мат.</th><th></th></tr>'+
  lessons.map((l,i)=>`<tr>`+K.map(k=>`<td><input class="${k=='topic'?'t':''}" ${k=='date'?'type="date"':''} value="${esc(l[k])}" oninput="lessons[${i}].${k}=this.value"></td>`).join('')+
  `<td><select onchange="lessons[${i}].hwStatus=this.value">${['Не решено','Не проверено','Проверено'].map(o=>`<option${o==l.hwStatus?' selected':''}>${o}</option>`).join('')}</select></td>
  <td><input size="6" value="${esc(l.hwScore)}" oninput="lessons[${i}].hwScore=this.value||null"></td>
+ <td style="text-align:center"><input type="checkbox" style="width:auto;min-width:0" ${l.noHomework?'checked':''} onchange="lessons[${i}].noHomework=this.checked" title="Не показывать ДЗ для этого урока"></td>
+ <td style="text-align:center"><input type="checkbox" style="width:auto;min-width:0" ${l.noMaterial?'checked':''} onchange="lessons[${i}].noMaterial=this.checked" title="Не показывать материал для этого урока"></td>
  <td><button class="r" onclick="lessons.splice(${i},1);renderLessons()">✕</button></td></tr>`).join('')}
 function addLesson(k=1){if(!cur)return msg('Выберите ученика');
  const sch=(students.find(x=>x.id===cur)||{}).schedule||[];
@@ -478,7 +483,7 @@ function addLesson(k=1){if(!cur)return msg('Выберите ученика');
   const so=[...lessons].sort((a,b)=>a.date.localeCompare(b.date)),p=so[so.length-1]||{};
   const n=Math.max(0,...lessons.map(l=>+((l.homework||'').match(/hw(\d+)/)||[])[1]||0))+1,last=p.date||iso(new Date());
   const ns=nextSlot(sch,last)||{date:iso(new Date(new Date(last+'T12:00:00').getTime()+7*864e5)),start:p.start||'16:00',end:p.end||'17:00'};
-  lessons.push({...ns,topic:'',material:`students/${cur}/les${n}.html`,homework:`homework/${cur}/hw${n}.html`,zoomLink:p.zoomLink||'',boardLink:p.boardLink||'',hwStatus:'Не решено',hwScore:null})}
+  lessons.push({...ns,topic:'',material:`students/${cur}/les${n}.html`,homework:`homework/${cur}/hw${n}.html`,zoomLink:p.zoomLink||'',boardLink:p.boardLink||'',hwStatus:'Не решено',hwScore:null,noHomework:false,noMaterial:false})}
  renderLessons()}
 async function saveLessons(){if(!cur)return;try{await put('config/'+cur+'.json',lessons,'update lessons '+cur);msg('✅ Сохранено')}catch(e){msg('❌ '+e.message)}}
 
