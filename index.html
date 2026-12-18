@@ -289,7 +289,7 @@
                 </span>
                 Расписание
             </button>
-            <button class="nav-item" data-page="homework">
+            <button class="nav-item" data-page="homework" id="navHomework">
                 <span class="nav-icon">
                     <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                 </span>
@@ -489,6 +489,7 @@
         const showAllMaterialsBtn = document.getElementById('showAllMaterials');
         const topicGroups = document.getElementById('topicGroups');
         const topicsWrapper = document.getElementById('topicsWrapper');
+        const navHomework = document.getElementById('navHomework');
         
         // Родительские элементы
         const parentsMonthYear = document.getElementById('parentsMonthYear');
@@ -647,6 +648,8 @@
 
             parentsMonthYear.textContent = `${monthNamesFull[parentsMonth]} ${parentsYear}`;
             
+            const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
             // Ищем уроки, которые есть у этого ученика в выбранном месяце
             const lessonDates = new Set(
                 lessonsData
@@ -666,29 +669,31 @@
                 let cls = 'day';
                 
                 if (hasLesson) {
-                    // Проверяем статус оплаты из financeData
-                    const isPaid = financeData.paid && financeData.paid[currentStudentId] && financeData.paid[currentStudentId][dateStr];
-                    const isSkipped = financeData.skipped && financeData.skipped[currentStudentId] && financeData.skipped[currentStudentId].includes(dateStr);
-                    
-                    if (isSkipped) {
-                        // Если урок удален учителем из финансов, показываем его просто как урок
+                    // Будущие (и сегодняшние) занятия — нейтральные, без красного
+                    if (dateStr >= todayStr) {
                         cls += ' has-lesson';
-                    } else if (isPaid) {
-                        cls += ' paid-lesson';
                     } else {
-                        cls += ' unpaid-lesson';
+                        // Прошедшие занятия — по статусу оплаты
+                        const isPaid = financeData.paid && financeData.paid[currentStudentId] && financeData.paid[currentStudentId][dateStr];
+                        const isSkipped = financeData.skipped && financeData.skipped[currentStudentId] && financeData.skipped[currentStudentId].includes(dateStr);
+
+                        if (isSkipped) {
+                            cls += ' has-lesson';
+                        } else if (isPaid) {
+                            cls += ' paid-lesson';
+                        } else {
+                            cls += ' unpaid-lesson';
+                        }
                     }
                 }
                 
                 if (d === today.getDate() && parentsMonth === today.getMonth() && parentsYear === today.getFullYear()) cls += ' today';
                 
-                // Родитель тоже может нажать на урок, чтобы посмотреть детали
                 html += `<div class="${cls}" ${hasLesson ? `data-date="${dateStr}"` : ''}>${d}${hasLesson ? '<span class="dot"></span>' : ''}</div>`;
             }
             
             parentsCalendarGrid.innerHTML = html;
             
-            // Обработчик клика для просмотра модалки (как в расписании)
             document.querySelectorAll('#parentsCalendarGrid .day[data-date]').forEach(el => {
                 el.addEventListener('click', function () {
                     const lessons = lessonsData.filter(item => item.date === this.dataset.date);
@@ -733,7 +738,7 @@
             const monthLessons = lessonsData.filter(l => l.date >= monthStart && l.date <= monthEnd);
 
             const pastLessons = monthLessons.filter(l => l.date <= todayStr && l.topic && l.topic.trim() !== '');
-            const hwLessons = pastLessons.filter(l => l.homework && l.homework.trim() !== '');
+            const hwLessons = pastLessons.filter(l => l.homework && l.homework.trim() !== '' && !l.noHomework);
 
             const hwTasks = hwLessons
                 .filter(l => l.hwScore !== undefined && l.hwScore !== null && l.hwScore !== '')
@@ -1021,6 +1026,7 @@
                 .filter(l =>
                     l.topic && l.topic.trim() !== '' &&
                     l.homework && l.homework.trim() !== '' &&
+                    !l.noHomework &&
                     l.date >= monthStart &&
                     l.date <= todayStr
                 )
@@ -1061,7 +1067,7 @@
 
         function renderMaterialsCards() {
             if (!lessonsData.length) { materialsCards.innerHTML = '<div class="empty-message">Нет материалов</div>'; showAllMaterialsBtn.style.display = 'none'; return; }
-            const today = new Date(), todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`, sorted = lessonsData.filter(l => l.topic && l.topic.trim() !== '' && l.material && l.material.trim() !== '' && l.date <= todayStr).sort((a, b) => new Date(b.date) - new Date(a.date)), items = sorted.slice(0, showAllMaterials ? sorted.length : Math.min(6, sorted.length));
+            const today = new Date(), todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`, sorted = lessonsData.filter(l => l.topic && l.topic.trim() !== '' && l.material && l.material.trim() !== '' && !l.noMaterial && l.date <= todayStr).sort((a, b) => new Date(b.date) - new Date(a.date)), items = sorted.slice(0, showAllMaterials ? sorted.length : Math.min(6, sorted.length));
             if (!items.length) { materialsCards.innerHTML = '<div class="empty-message">Нет материалов</div>'; showAllMaterialsBtn.style.display = 'none'; return; }
             showAllMaterialsBtn.style.display = sorted.length > 6 ? 'block' : 'none';
             showAllMaterialsBtn.textContent = showAllMaterials ? 'Скрыть' : 'Показать все';
@@ -1087,6 +1093,12 @@
             currentStudentId = id;
             if (!(await loadLessons(id))) { loginError.textContent = 'Нет расписания'; return; }
             await loadFinance(); // Загружаем статусы оплаты
+            // Скрываем страницу «Домашки», если учитель отключил её для ученика
+            if (u.showHomework === false) {
+                navHomework.style.display = 'none';
+            } else {
+                navHomework.style.display = '';
+            }
             loginWrapper.style.display = 'none';
             mainContent.style.display = 'block';
             sidebar.style.display = 'flex';
@@ -1123,16 +1135,16 @@
                 modalTime.textContent = `${l.start}–${l.end}`;
                 modalTopic.textContent = l.topic;
                 let html = '';
-                if (l.material) html += `<a href="${l.material}" target="_blank" class="secondary">📖 Материал</a>`;
-                if (l.homework) html += `<a href="${buildHomeworkLink(l.homework, currentStudentId, l)}" target="_blank">📝 Домашка</a>`;
+                if (l.material && !l.noMaterial) html += `<a href="${l.material}" target="_blank" class="secondary">📖 Материал</a>`;
+                if (l.homework && !l.noHomework) html += `<a href="${buildHomeworkLink(l.homework, currentStudentId, l)}" target="_blank">📝 Домашка</a>`;
                 modalLinks.innerHTML = html || '<span style="color: var(--text-secondary)">Нет ссылок</span>';
             } else {
                 let time = '', topic = '', links = '';
                 lessons.forEach((l, i) => {
                     time += `${l.start}–${l.end}` + (i < lessons.length - 1 ? ', ' : '');
                     topic += l.topic + (i < lessons.length - 1 ? ', ' : '');
-                    if (l.material) links += `<a href="${l.material}" target="_blank" class="secondary">📖 Материал ${i + 1}</a>`;
-                    if (l.homework) links += `<a href="${buildHomeworkLink(l.homework, currentStudentId, l)}" target="_blank">📝 Домашка ${i + 1}</a>`;
+                    if (l.material && !l.noMaterial) links += `<a href="${l.material}" target="_blank" class="secondary">📖 Материал ${i + 1}</a>`;
+                    if (l.homework && !l.noHomework) links += `<a href="${buildHomeworkLink(l.homework, currentStudentId, l)}" target="_blank">📝 Домашка ${i + 1}</a>`;
                 });
                 modalTime.textContent = time;
                 modalTopic.textContent = topic;
