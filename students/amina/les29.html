@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теория | Одночлены и степени</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #0b1a33 0%, #1d2f4a 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 30px 20px;
+            min-height: 100vh;
+            color: #0b1a33;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 28px;
+            padding: 26px 30px;
+            margin-bottom: 26px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+            border-left: 8px solid #2a6fdb;
+        }
+        .card.pink { border-left-color: #ec4899; }
+        .card.green { border-left-color: #06d6a0; }
+        .card.purple { border-left-color: #7c4dff; }
+        .card.orange { border-left-color: #f5a623; }
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .card h2 .badge {
+            background: #2a6fdb;
+            color: white;
+            font-size: 0.95rem;
+            padding: 0 16px;
+            border-radius: 40px;
+            line-height: 2;
+        }
+        .card h2 .badge.pink { background: #ec4899; }
+        .card h2 .badge.green { background: #06d6a0; color: #0b1a33; }
+        .card h2 .badge.purple { background: #7c4dff; }
+        .card h2 .badge.orange { background: #f5a623; color: #0b1a33; }
+        .card p, .card li { line-height: 1.75; color: #2c3e5a; font-size: 1.02rem; }
+        .card ul, .card ol { margin: 12px 0 8px 22px; }
+        .card li { margin-bottom: 6px; }
+
+        .formula-box {
+            background: #eef4ff;
+            border: 2px solid #2a6fdb;
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin: 14px 0;
+            text-align: center;
+            font-size: 1.08rem;
+            font-weight: 500;
+            line-height: 2;
+        }
+        .example-box {
+            background: #fcf3e0;
+            border-left: 6px solid #e8b84b;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+        .example-box strong { color: #b47d2a; }
+        .note-box {
+            background: #f0f7f0;
+            border-left: 6px solid #06d6a0;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.75;
+            font-size: 1rem;
+        }
+        .note-box strong { color: #059669; }
+        .define-box {
+            background: #fdf2f8;
+            border-left: 6px solid #ec4899;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        .define-box strong { color: #be185d; }
+
+        .section-divider {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.15);
+            padding: 8px 0 18px;
+            letter-spacing: 6px;
+        }
+        .mini-divider {
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #7c4dff;
+            padding: 4px 0 8px;
+            letter-spacing: 3px;
+        }
+        .highlight { background: #fff3d6; padding: 2px 6px; border-radius: 6px; }
+
+        .step-list {
+            counter-reset: step;
+            list-style: none;
+            padding-left: 0;
+        }
+        .step-list li {
+            counter-increment: step;
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 14px;
+        }
+        .step-list li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 34px;
+            height: 34px;
+            background: #2a6fdb;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        @media print {
+            body { background: white; padding: 10px; }
+            .card { box-shadow: none !important; break-inside: avoid; }
+            .section-divider { color: #ccc; }
+        }
+        @media (max-width: 500px) {
+            .card { padding: 16px; }
+            .card h2 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="section-divider">✦ АЛГЕБРА · ОДНОЧЛЕНЫ ✦</div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 1. ОПРЕДЕЛЕНИЕ                                      -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ОСНОВЫ · ЧТО ЭТО ТАКОЕ ◆</div>
+
+    <div class="card pink">
+        <h2><span class="badge pink">§1</span> Что такое одночлен</h2>
+
+        <div class="define-box">
+            <strong>Определение.</strong> <em>Одночлен</em> — это выражение, которое является произведением чисел и переменных, возведённых в натуральную степень.
+        </div>
+
+        <div class="example-box">
+            <strong>Примеры одночленов:</strong><br>
+            \(3x\), \(-7a^2b\), \(0{,}5m^3n^2\), \(12\).<br><br>
+            <strong>Не являются одночленами:</strong><br>
+            \(x + y\) (это сумма), \(x^2 - 4\) (это разность), \(\frac{5}{x}\) (переменная в знаменателе).
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 2. СТАНДАРТНЫЙ ВИД                                  -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ФОРМА ЗАПИСИ · СТАНДАРТНЫЙ ВИД ◆</div>
+
+    <div class="card green">
+        <h2><span class="badge green">§2</span> Стандартный вид одночлена</h2>
+
+        <p>Одночлен записан в <strong>стандартном виде</strong>, если:</p>
+        <ol>
+            <li>На первом месте стоит числовой коэффициент.</li>
+            <li>Переменные расположены в алфавитном порядке.</li>
+            <li>Каждая переменная встречается только один раз со своим показателем.</li>
+        </ol>
+
+        <div class="formula-box">
+            <strong>Например:</strong><br>
+            \(5 \cdot x \cdot 3 \cdot x^2 \cdot y \implies 15x^3y\)
+        </div>
+
+        <div class="note-box">
+            <strong>Коэффициент одночлена</strong> — это числовой множитель.<br>
+            В одночлене \(15x^3y\) коэффициент равен \(15\).
+        </div>
+
+        <div class="note-box">
+            <strong>Степень одночлена</strong> — это сумма показателей всех переменных.<br>
+            В \(15x^3y\) степень равна \(3 + 1 = 4\).
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 3. УМНОЖЕНИЕ                                        -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ДЕЙСТВИЯ · УМНОЖЕНИЕ ◆</div>
+
+    <div class="card orange">
+        <h2><span class="badge orange">§3</span> Как перемножать одночлены</h2>
+
+        <p>При умножении одночленов перемножаются коэффициенты, а показатели переменных с одинаковым основанием складываются.</p>
+
+        <div class="formula-box">
+            <strong>Пример:</strong><br>
+            \(3x^2y \cdot 4xy^3 = (3 \cdot 4) \cdot (x^2 \cdot x) \cdot (y \cdot y^3) = 12x^3y^4\)
+        </div>
+
+        <div class="note-box">
+            <strong>Правило:</strong> если переменная без показателя (например, \(x\)), её показатель равен 1.
+        </div>
+        
+        <div class="note-box">
+            <strong>Обрати внимание на знаки:</strong> при умножении двух отрицательных коэффициентов получается положительный.
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 4. ВОЗВЕДЕНИЕ В СТЕПЕНЬ                             -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ДЕЙСТВИЯ · ВОЗВЕДЕНИЕ В СТЕПЕНЬ ◆</div>
+
+    <div class="card purple">
+        <h2><span class="badge purple">§4</span> Возведение одночлена в степень</h2>
+
+        <p>При возведении одночлена в степень, в эту степень возводится <strong>каждый множитель</strong>: и коэффициент, и каждая переменная.</p>
+
+        <div class="formula-box">
+            <strong>Пример 1:</strong><br>
+            \((2x^3)^2 = 2^2 \cdot (x^3)^2 = 4x^6\)
+        </div>
+
+        <div class="formula-box">
+            <strong>Пример 2:</strong><br>
+            \((-3a^2b)^3 = (-3)^3 \cdot (a^2)^3 \cdot b^3 = -27a^6b^3\)
+        </div>
+
+        <div class="note-box">
+            <strong>Обрати внимание:</strong> при возведении отрицательного коэффициента в нечётную степень знак остаётся «минус», в чётную — «плюс».
+        </div>
+        
+        <div class="note-box">
+            <strong>Степень в степени:</strong> показатели перемножаются: \((a^m)^n = a^{m \cdot n}\).
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
