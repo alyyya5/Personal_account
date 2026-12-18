@@ -29,7 +29,8 @@
         "start": "19:15",
         "end": "20:15"
       }
-    ]
+    ],
+    "showHomework": true
   },
   {
     "id": "amina",
@@ -50,7 +51,8 @@
         "start": "17:15",
         "end": "18:15"
       }
-    ]
+    ],
+    "showHomework": true
   },
   {
     "id": "denis",
@@ -72,7 +74,8 @@
         "start": "18:30",
         "end": "19:30"
       }
-    ]
+    ],
+    "showHomework": false
   },
   {
     "id": "sanie",
@@ -93,7 +96,8 @@
         "start": "16:00",
         "end": "17:00"
       }
-    ]
+    ],
+    "showHomework": true
   },
   {
     "id": "yaromir",
@@ -109,6 +113,7 @@
         "start": "17:00",
         "end": "18:00"
       }
-    ]
+    ],
+    "showHomework": true
   }
 ]
