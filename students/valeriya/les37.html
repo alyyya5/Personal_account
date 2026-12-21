@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теория | Прямоугольные треугольники и Функции</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #0b1a33 0%, #1d2f4a 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 30px 20px;
+            min-height: 100vh;
+            color: #0b1a33;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 28px;
+            padding: 26px 30px;
+            margin-bottom: 26px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+            border-left: 8px solid #2a6fdb;
+        }
+        .card.pink { border-left-color: #ec4899; }
+        .card.green { border-left-color: #06d6a0; }
+        .card.purple { border-left-color: #7c4dff; }
+        .card.orange { border-left-color: #f5a623; }
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .card h2 .badge {
+            background: #2a6fdb;
+            color: white;
+            font-size: 0.95rem;
+            padding: 0 16px;
+            border-radius: 40px;
+            line-height: 2;
+        }
+        .card h2 .badge.pink { background: #ec4899; }
+        .card h2 .badge.green { background: #06d6a0; color: #0b1a33; }
+        .card h2 .badge.purple { background: #7c4dff; }
+        .card h2 .badge.orange { background: #f5a623; color: #0b1a33; }
+        .card p, .card li { line-height: 1.75; color: #2c3e5a; font-size: 1.02rem; }
+        .card ul, .card ol { margin: 12px 0 8px 22px; }
+        .card li { margin-bottom: 6px; }
+
+        .formula-box {
+            background: #eef4ff;
+            border: 2px solid #2a6fdb;
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin: 14px 0;
+            text-align: center;
+            font-size: 1.08rem;
+            font-weight: 500;
+            line-height: 2;
+        }
+        .example-box {
+            background: #fcf3e0;
+            border-left: 6px solid #e8b84b;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+        .example-box strong { color: #b47d2a; }
+        .note-box {
+            background: #f0f7f0;
+            border-left: 6px solid #06d6a0;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.75;
+            font-size: 1rem;
+        }
+        .note-box strong { color: #059669; }
+        .define-box {
+            background: #fdf2f8;
+            border-left: 6px solid #ec4899;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        .define-box strong { color: #be185d; }
+
+        .section-divider {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.15);
+            padding: 8px 0 18px;
+            letter-spacing: 6px;
+        }
+        .mini-divider {
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #7c4dff;
+            padding: 4px 0 8px;
+            letter-spacing: 3px;
+        }
+        .highlight { background: #fff3d6; padding: 2px 6px; border-radius: 6px; }
+
+        @media print {
+            body { background: white; padding: 10px; }
+            .card { box-shadow: none !important; break-inside: avoid; }
+            .section-divider { color: #ccc; }
+        }
+        @media (max-width: 500px) {
+            .card { padding: 16px; }
+            .card h2 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 1. ПРЯМОУГОЛЬНЫЕ ТРЕУГОЛЬНИКИ                       -->
+    <!-- ============================================================ -->
+
+    <div class="section-divider">✦ ГЕОМЕТРИЯ · ПРЯМОУГОЛЬНЫЕ ТРЕУГОЛЬНИКИ ✦</div>
+
+    <div class="mini-divider">◆ ОСНОВЫ · ОПРЕДЕЛЕНИЕ ◆</div>
+
+    <div class="card pink">
+        <h2><span class="badge pink">§1</span> Что такое прямоугольный треугольник</h2>
+
+        <div class="define-box">
+            <strong>Определение.</strong> <em>Прямоугольным</em> называется треугольник, у которого один из углов равен \(90^\circ\) (прямой угол).
+        </div>
+
+        <p>Основные элементы прямоугольного треугольника:</p>
+        <ul>
+            <li><strong>Катеты</strong> — две стороны, образующие прямой угол.</li>
+            <li><strong>Гипотенуза</strong> — сторона, лежащая напротив прямого угла (самая длинная сторона).</li>
+        </ul>
+
+        <div class="note-box">
+            <strong>Важно!</strong> В прямоугольном треугольнике сумма двух острых углов равна \(90^\circ\). Это следствие теоремы о сумме углов треугольника (\(180^\circ - 90^\circ = 90^\circ\)).
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ТЕОРЕМА ПИФАГОРА                                          -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ТЕОРЕМА ПИФАГОРА ◆</div>
+
+    <div class="card green">
+        <h2><span class="badge green">§2</span> Теорема Пифагора</h2>
+
+        <div class="define-box" style="background:#f0f7f0; border-left-color:#06d6a0;">
+            <strong style="color:#059669;">Теорема.</strong> В прямоугольном треугольнике квадрат гипотенузы равен сумме квадратов катетов.
+        </div>
+
+        <div class="formula-box">
+            \(c^2 = a^2 + b^2\)<br>
+            <em>где \(c\) — гипотенуза, \(a\) и \(b\) — катеты.</em>
+        </div>
+
+        <div class="note-box">
+            <strong>Следствия:</strong><br>
+            Если нужно найти катет, формула принимает вид:<br>
+            \(a^2 = c^2 - b^2\) &nbsp;&nbsp; или &nbsp;&nbsp; \(a = \sqrt{c^2 - b^2}\)
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ПРИЗНАКИ РАВЕНСТВА ПРЯМОУГОЛЬНЫХ ТРЕУГОЛЬНИКОВ            -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ПРИЗНАКИ · РАВЕНСТВО ПРЯМОУГОЛЬНЫХ ТРЕУГОЛЬНИКОВ ◆</div>
+
+    <div class="card purple">
+        <h2><span class="badge purple">§3</span> Признаки равенства прямоугольных треугольников</h2>
+
+        <p>Поскольку у прямоугольных треугольников уже есть один равный элемент — прямой угол, — общие признаки равенства для них упрощаются.</p>
+
+        <div class="note-box">
+            <strong>1. По двум катетам.</strong><br>
+            Если два катета одного прямоугольного треугольника соответственно равны двум катетам другого, то треугольники равны.
+        </div>
+
+        <div class="note-box">
+            <strong>2. По катету и прилежащему острому углу.</strong><br>
+            Если катет и прилежащий к нему острый угол одного треугольника соответственно равны катету и прилежащему острому углу другого, то треугольники равны.
+        </div>
+
+        <div class="note-box">
+            <strong>3. По катету и противолежащему острому углу.</strong><br>
+            Если катет и противолежащий ему острый угол одного треугольника соответственно равны катету и противолежащему углу другого, то треугольники равны.
+        </div>
+
+        <div class="note-box">
+            <strong>4. По гипотенузе и острому углу.</strong><br>
+            Если гипотенуза и острый угол одного треугольника соответственно равны гипотенузе и острому углу другого, то треугольники равны.
+        </div>
+
+        <div class="note-box">
+            <strong>5. По гипотенузе и катету.</strong><br>
+            Если гипотенуза и катет одного прямоугольного треугольника соответственно равны гипотенузе и катету другого, то треугольники равны.
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 2. ФУНКЦИИ y = x^2 И y = x^3                        -->
+    <!-- ============================================================ -->
+
+    <div class="section-divider">✦ АЛГЕБРА · ФУНКЦИИ \(y=x^2\) И \(y=x^3\) ✦</div>
+
+    <div class="mini-divider">◆ ФУНКЦИЯ \(y = x^2\) ◆</div>
+
+    <div class="card orange">
+        <h2><span class="badge orange">§4</span> Функция \(y = x^2\) — парабола</h2>
+
+        <p>График функции \(y = x^2\) называется <strong>параболой</strong>. Ветви направлены вверх, вершина находится в начале координат \((0; 0)\).</p>
+
+        <div class="note-box">
+            <strong>Свойства функции \(y = x^2\):</strong>
+            <ul style="margin-top:6px;">
+                <li>Область определения: все действительные числа \(x\).</li>
+                <li>Область значений: \(y \ge 0\) (квадрат не может быть отрицательным).</li>
+                <li>График симметричен относительно оси \(y\) (оси ординат).</li>
+                <li>Точка \((0; 0)\) — вершина параболы.</li>
+                <li>При \(x > 0\) функция возрастает, при \(x < 0\) — убывает.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="mini-divider">◆ ФУНКЦИЯ \(y = x^3\) ◆</div>
+
+    <div class="card">
+        <h2><span class="badge">§5</span> Функция \(y = x^3\) — кубическая парабола</h2>
+
+        <p>График функции \(y = x^3\) называется <strong>кубической параболой</strong>. Он проходит через начало координат и симметричен относительно начала координат.</p>
+
+        <div class="note-box">
+            <strong>Свойства функции \(y = x^3\):</strong>
+            <ul style="margin-top:6px;">
+                <li>Область определения: все действительные числа \(x\).</li>
+                <li>Область значений: все действительные числа \(y\).</li>
+                <li>Если \(x > 0\), то \(y > 0\); если \(x < 0\), то \(y < 0\).</li>
+                <li>График не симметричен относительно оси \(y\), но симметричен относительно начала координат \((0; 0)\).</li>
+                <li>Функция возрастает на всей области определения.</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
