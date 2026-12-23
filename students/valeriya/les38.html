@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теория на повторение | Степени и одночлены</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #0b1a33 0%, #1d2f4a 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 30px 20px;
+            min-height: 100vh;
+            color: #0b1a33;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 28px;
+            padding: 26px 30px;
+            margin-bottom: 26px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+            border-left: 8px solid #2a6fdb;
+        }
+        .card.pink { border-left-color: #ec4899; }
+        .card.green { border-left-color: #06d6a0; }
+        .card.purple { border-left-color: #7c4dff; }
+        .card.orange { border-left-color: #f5a623; }
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .card h2 .badge {
+            background: #2a6fdb;
+            color: white;
+            font-size: 0.95rem;
+            padding: 0 16px;
+            border-radius: 40px;
+            line-height: 2;
+        }
+        .card h2 .badge.pink { background: #ec4899; }
+        .card h2 .badge.green { background: #06d6a0; color: #0b1a33; }
+        .card h2 .badge.purple { background: #7c4dff; }
+        .card h2 .badge.orange { background: #f5a623; color: #0b1a33; }
+        .card p, .card li { line-height: 1.75; color: #2c3e5a; font-size: 1.02rem; }
+        .card ul, .card ol { margin: 12px 0 8px 22px; }
+        .card li { margin-bottom: 6px; }
+
+        .formula-box {
+            background: #eef4ff;
+            border: 2px solid #2a6fdb;
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin: 14px 0;
+            text-align: center;
+            font-size: 1.08rem;
+            font-weight: 500;
+            line-height: 2;
+        }
+        .example-box {
+            background: #fcf3e0;
+            border-left: 6px solid #e8b84b;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+        .example-box strong { color: #b47d2a; }
+        .note-box {
+            background: #f0f7f0;
+            border-left: 6px solid #06d6a0;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.75;
+            font-size: 1rem;
+        }
+        .note-box strong { color: #059669; }
+        .define-box {
+            background: #fdf2f8;
+            border-left: 6px solid #ec4899;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        .define-box strong { color: #be185d; }
+
+        .section-divider {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.15);
+            padding: 8px 0 18px;
+            letter-spacing: 6px;
+        }
+        .mini-divider {
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #7c4dff;
+            padding: 4px 0 8px;
+            letter-spacing: 3px;
+        }
+        .highlight { background: #fff3d6; padding: 2px 6px; border-radius: 6px; }
+
+        @media print {
+            body { background: white; padding: 10px; }
+            .card { box-shadow: none !important; break-inside: avoid; }
+            .section-divider { color: #ccc; }
+        }
+        @media (max-width: 500px) {
+            .card { padding: 16px; }
+            .card h2 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="section-divider">✦ ПОВТОРЕНИЕ · СТЕПЕНИ И ОДНОЧЛЕНЫ ✦</div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 1. СВОЙСТВА СТЕПЕНЕЙ                                -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ТЕОРИЯ · СВОЙСТВА СТЕПЕНЕЙ ◆</div>
+
+    <div class="card pink">
+        <h2><span class="badge pink">§1</span> Основные свойства степеней</h2>
+
+        <div class="formula-box">
+            <strong>Умножение:</strong> \(a^m \cdot a^n = a^{m+n}\)<br>
+            <strong>Деление:</strong> \(\dfrac{a^m}{a^n} = a^{m-n}\)<br>
+            <strong>Степень в степени:</strong> \((a^m)^n = a^{m \cdot n}\)<br>
+            <strong>Степень произведения:</strong> \((ab)^n = a^n \cdot b^n\)<br>
+            <strong>Степень дроби:</strong> \(\left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}\)
+        </div>
+
+        <div class="note-box">
+            <strong>Правило:</strong> свойства работают только при <span class="highlight">одинаковых основаниях</span>. Если основания разные, показатели складывать или вычитать нельзя.
+        </div>
+    </div>
+
+    <div class="card green">
+        <h2><span class="badge green">§2</span> Знаки при возведении в степень</h2>
+
+        <div class="formula-box">
+            \((-a)^{2k} = a^{2k}\)<br>
+            <em>Чётная степень «съедает» минус.</em>
+        </div>
+
+        <div class="formula-box">
+            \((-a)^{2k+1} = -a^{2k+1}\)<br>
+            <em>Нечётная степень сохраняет минус.</em>
+        </div>
+
+        <div class="note-box">
+            <strong>Важно различать:</strong><br>
+            \((-a)^2 = a^2\), но \(-a^2\) — это противоположное число.<br>
+            Например, при \(a = 3\): \((-3)^2 = 9\), а \(-3^2 = -9\).
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 2. ОДНОЧЛЕНЫ                                        -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ТЕОРИЯ · ОДНОЧЛЕНЫ ◆</div>
+
+    <div class="card purple">
+        <h2><span class="badge purple">§3</span> Одночлены и действия с ними</h2>
+
+        <div class="define-box">
+            <strong>Определение.</strong> <em>Одночлен</em> — это произведение чисел и переменных, возведённых в натуральную степень.
+        </div>
+
+        <div class="note-box">
+            <strong>Стандартный вид:</strong> сначала коэффициент, затем переменные в алфавитном порядке.
+        </div>
+
+        <div class="formula-box">
+            <strong>Пример:</strong><br>
+            \(-0{,}4a^4b \cdot (-3a^2b^2)^3\)
+        </div>
+
+        <ol>
+            <li>Сначала возводим в степень: \((-3a^2b^2)^3 = -27a^6b^6\).</li>
+            <li>Затем перемножаем: \(-0{,}4a^4b \cdot (-27a^6b^6) = 10{,}8a^{10}b^7\).</li>
+        </ol>
+
+        <div class="note-box">
+            <strong>Ловушка:</strong> при возведении одночлена в степень возводится <strong>каждый</strong> множитель, включая коэффициент.<br>
+            \((2x^3)^2 = 4x^6\), а не \(2x^6\).
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 3. КВАДРАТЫ И КУБЫ                                  -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ТЕОРИЯ · КВАДРАТЫ И КУБЫ ◆</div>
+
+    <div class="card orange">
+        <h2><span class="badge orange">§4</span> Значения \(x^2\), \(-x^2\), \((-x)^2\) и кубов</h2>
+
+        <div class="formula-box">
+            \(x^2 = (-x)^2\)<br>
+            <em>Квадраты противоположных чисел равны.</em>
+        </div>
+
+        <div class="formula-box">
+            \(-x^2 \neq (-x)^2\)<br>
+            <em>Это противоположные числа.</em>
+        </div>
+
+        <div class="formula-box">
+            \((-x)^3 = -x^3\)<br>
+            <em>Кубы противоположных чисел противоположны.</em>
+        </div>
+
+        <div class="note-box">
+            <strong>Пример.</strong> При \(x = -7\):<br>
+            \(x^2 = 49\)<br>
+            \(-x^2 = -49\)<br>
+            \((-x)^2 = 49\)<br>
+            А для кубов: \(x^3 = -343\), \(-x^3 = 343\), \((-x)^3 = 343\).
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    ЧАСТЬ 4. ПОДСТАНОВКА В ДРОБЬ                              -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ТЕОРИЯ · ПОДСТАНОВКА В ДРОБЬ ◆</div>
+
+    <div class="card">
+        <h2><span class="badge">§5</span> Как подставлять значения в дробь</h2>
+
+        <p>Чтобы найти значение выражения при заданном значении переменной, нужно просто подставить это число вместо буквы и выполнить вычисления.</p>
+
+        <div class="example-box">
+            <strong>Пример.</strong> Найти значение \(\dfrac{m}{m-1}\) при \(m = -\dfrac{1}{4}\).<br><br>
+            Числитель: \(-\dfrac{1}{4}\).<br>
+            Знаменатель: \(-\dfrac{1}{4} - 1 = -\dfrac{5}{4}\).<br>
+            Дробь: \(\dfrac{-1/4}{-5/4} = \dfrac{1}{5} = 0{,}2\).
+        </div>
+
+        <div class="note-box">
+            <strong>Внимание со знаками:</strong> если и числитель, и знаменатель отрицательные, результат будет положительным.
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
