@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теория | Параллельные прямые — полный материал</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #0b1a33 0%, #1d2f4a 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 30px 20px;
+            min-height: 100vh;
+            color: #0b1a33;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 28px;
+            padding: 26px 30px;
+            margin-bottom: 26px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+            border-left: 8px solid #2a6fdb;
+        }
+        .card.pink { border-left-color: #ec4899; }
+        .card.green { border-left-color: #06d6a0; }
+        .card.purple { border-left-color: #7c4dff; }
+        .card.orange { border-left-color: #f5a623; }
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .card h2 .badge {
+            background: #2a6fdb;
+            color: white;
+            font-size: 0.95rem;
+            padding: 0 16px;
+            border-radius: 40px;
+            line-height: 2;
+        }
+        .card h2 .badge.pink { background: #ec4899; }
+        .card h2 .badge.green { background: #06d6a0; color: #0b1a33; }
+        .card h2 .badge.purple { background: #7c4dff; }
+        .card h2 .badge.orange { background: #f5a623; color: #0b1a33; }
+        .card p, .card li { line-height: 1.75; color: #2c3e5a; font-size: 1.02rem; }
+        .card ul, .card ol { margin: 12px 0 8px 22px; }
+        .card li { margin-bottom: 6px; }
+
+        .formula-box {
+            background: #eef4ff;
+            border: 2px solid #2a6fdb;
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin: 14px 0;
+            text-align: center;
+            font-size: 1.08rem;
+            font-weight: 500;
+            line-height: 2;
+        }
+        .example-box {
+            background: #fcf3e0;
+            border-left: 6px solid #e8b84b;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+        .example-box strong { color: #b47d2a; }
+        .note-box {
+            background: #f0f7f0;
+            border-left: 6px solid #06d6a0;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.75;
+            font-size: 1rem;
+        }
+        .note-box strong { color: #059669; }
+        .define-box {
+            background: #fdf2f8;
+            border-left: 6px solid #ec4899;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        .define-box strong { color: #be185d; }
+
+        .section-divider {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.15);
+            padding: 8px 0 18px;
+            letter-spacing: 6px;
+        }
+        .mini-divider {
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #7c4dff;
+            padding: 4px 0 8px;
+            letter-spacing: 3px;
+        }
+        .highlight { background: #fff3d6; padding: 2px 6px; border-radius: 6px; }
+
+        @media print {
+            body { background: white; padding: 10px; }
+            .card { box-shadow: none !important; break-inside: avoid; }
+            .section-divider { color: #ccc; }
+        }
+        @media (max-width: 500px) {
+            .card { padding: 16px; }
+            .card h2 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="section-divider">✦ ГЕОМЕТРИЯ · ПАРАЛЛЕЛЬНЫЕ ПРЯМЫЕ ✦</div>
+
+    <!-- ============================================================ -->
+    <!--    §1. ОПРЕДЕЛЕНИЕ                                           -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ОСНОВЫ · ОПРЕДЕЛЕНИЕ ◆</div>
+
+    <div class="card pink">
+        <h2><span class="badge pink">§1</span> Параллельные прямые</h2>
+
+        <div class="define-box">
+            <strong>Определение.</strong> Две прямые на плоскости называются <em>параллельными</em>, если они <strong>не пересекаются</strong>.
+        </div>
+
+        <div class="formula-box">
+            Обозначение: \(a \parallel b\)<br>
+            <em>Читается: «прямая \(a\) параллельна прямой \(b\)».</em>
+        </div>
+
+        <p>Две прямые на плоскости могут:</p>
+        <ul>
+            <li><strong>Пересекаться</strong> — иметь одну общую точку.</li>
+            <li><strong>Быть параллельными</strong> — не иметь общих точек.</li>
+            <li><strong>Совпадать</strong> — иметь бесконечно много общих точек.</li>
+        </ul>
+
+        <div class="note-box">
+            <strong>Наряду с прямыми</strong> рассматривают также параллельные отрезки, лучи, а также прямую и отрезок и т. д. Например, говорят, что отрезки \(AB\) и \(CD\) параллельны, если прямые \(AB\) и \(CD\) параллельны.
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    §2. ПРИЗНАКИ ПАРАЛЛЕЛЬНОСТИ                              -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ПРИЗНАКИ · ТРИ ТЕОРЕМЫ ◆</div>
+
+    <div class="card green">
+        <h2><span class="badge green">§2</span> Признаки параллельности двух прямых</h2>
+
+        <p>Прямая \(c\) называется <strong>секущей</strong> по отношению к прямым \(a\) и \(b\), если она пересекает их в двух точках.</p>
+
+        <p>При пересечении двух прямых секущей образуется восемь углов. Наиболее важные пары:</p>
+
+        <div class="note-box">
+            <strong>1. Накрест лежащие углы.</strong> Лежат по разные стороны от секущей и между прямыми.<br>
+            <em>Например: углы 3 и 5, 4 и 6.</em>
+        </div>
+
+        <div class="note-box">
+            <strong>2. Односторонние углы.</strong> Лежат по одну сторону от секущей между прямыми.<br>
+            <em>Например: углы 4 и 5, 3 и 6.</em>
+        </div>
+
+        <div class="note-box">
+            <strong>3. Соответственные углы.</strong> Лежат по одну сторону от секущей на разных уровнях.<br>
+            <em>Например: углы 1 и 5, 4 и 8, 2 и 6, 3 и 7.</em>
+        </div>
+    </div>
+
+    <div class="card purple">
+        <h2><span class="badge purple">§3</span> Первый признак</h2>
+
+        <div class="define-box">
+            <strong>Теорема.</strong> Если при пересечении двух прямых секущей <strong>накрест лежащие углы равны</strong>, то прямые параллельны.
+        </div>
+
+        <div class="formula-box">
+            \(\angle 1 = \angle 2 \quad \Rightarrow \quad a \parallel b\)
+        </div>
+
+        <div class="note-box">
+            <strong>Идея доказательства:</strong>
+            <ul style="margin-top:6px;">
+                <li>Если углы 1 и 2 прямые, то прямые \(a\) и \(b\) перпендикулярны одной прямой и потому параллельны.</li>
+                <li>Если углы не прямые, проводят дополнительное построение (середину отрезка, перпендикуляр) и доказывают равенство треугольников.</li>
+                <li>Из равенства треугольников следует, что прямые \(a\) и \(b\) перпендикулярны одной и той же прямой, значит, они параллельны.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card orange">
+        <h2><span class="badge orange">§4</span> Второй и третий признаки</h2>
+
+        <div class="define-box" style="background:#fff7ed; border-left-color:#f5a623;">
+            <strong style="color:#b45309;">Второй признак.</strong> Если при пересечении двух прямых секущей <strong>соответственные углы равны</strong>, то прямые параллельны.
+        </div>
+
+        <div class="formula-box">
+            \(\angle 1 = \angle 2 \quad \Rightarrow \quad a \parallel b\)
+        </div>
+
+        <div class="note-box">
+            <strong>Доказательство:</strong> используем вертикальные углы. Если соответственные углы равны, то и накрест лежащие равны, а значит, прямые параллельны по первому признаку.
+        </div>
+
+        <div class="define-box" style="background:#fff7ed; border-left-color:#f5a623;">
+            <strong style="color:#b45309;">Третий признак.</strong> Если при пересечении двух прямых секущей <strong>сумма односторонних углов равна \(180^\circ\)</strong>, то прямые параллельны.
+        </div>
+
+        <div class="formula-box">
+            \(\angle 1 + \angle 2 = 180^\circ \quad \Rightarrow \quad a \parallel b\)
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    §5. АКСИОМА ПАРАЛЛЕЛЬНЫХ ПРЯМЫХ                          -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ АКСИОМА · ОСНОВНОЕ УТВЕРЖДЕНИЕ ◆</div>
+
+    <div class="card pink">
+        <h2><span class="badge pink">§5</span> Аксиома параллельных прямых</h2>
+
+        <div class="define-box">
+            <strong>Аксиома.</strong> Через точку, не лежащую на данной прямой, проходит <strong>только одна</strong> прямая, параллельная данной.
+        </div>
+
+        <div class="note-box">
+            <strong>Что такое аксиома?</strong><br>
+            Аксиома — это исходное утверждение, которое принимается без доказательства. Из аксиом и ранее доказанных теорем выводятся все остальные утверждения геометрии.
+        </div>
+
+        <div class="note-box">
+            <strong>Примеры аксиом:</strong>
+            <ul style="margin-top:6px;">
+                <li>Через любые две точки проходит прямая, и притом только одна.</li>
+                <li>На любом луче от его начала можно отложить отрезок, равный данному, и притом только один.</li>
+                <li>От любого луча в заданную сторону можно отложить угол, равный данному неразвёрнутому углу, и притом только один.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    §6. СЛЕДСТВИЯ                                             -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ СЛЕДСТВИЯ · ЧТО ВЫТЕКАЕТ ◆</div>
+
+    <div class="card green">
+        <h2><span class="badge green">§6</span> Следствия из аксиомы</h2>
+
+        <div class="define-box" style="background:#f0f7f0; border-left-color:#06d6a0;">
+            <strong style="color:#059669;">Следствие</strong> — это утверждение, которое выводится непосредственно из аксиом или теорем.
+        </div>
+
+        <div class="note-box">
+            <strong>Следствие 1.</strong> Если прямая пересекает одну из двух параллельных прямых, то она пересекает и другую.
+        </div>
+
+        <div class="note-box">
+            <strong>Следствие 2.</strong> Если две прямые параллельны третьей прямой, то они параллельны друг другу.
+        </div>
+
+        <div class="formula-box">
+            \(a \parallel c,\quad b \parallel c \quad \Rightarrow \quad a \parallel b\)
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--    §7. ОБРАТНЫЕ ТЕОРЕМЫ                                      -->
+    <!-- ============================================================ -->
+
+    <div class="mini-divider">◆ ТЕОРЕМЫ · ОБРАТНЫЕ И СВОЙСТВА ◆</div>
+
+    <div class="card purple">
+        <h2><span class="badge purple">§7</span> Теоремы об углах при параллельных прямых</h2>
+
+        <p>Ранее мы доказали <strong>признаки</strong> параллельности (из равенства углов следует параллельность). Теперь рассмотрим <strong>обратные утверждения</strong> (из параллельности следует равенство углов).</p>
+
+        <div class="define-box">
+            <strong>Обратная теорема.</strong> Если условие и заключение поменять местами, получится теорема, обратная данной.
+        </div>
+
+        <div class="note-box">
+            <strong>Теорема 1 (свойство накрест лежащих углов).</strong><br>
+            Если две параллельные прямые пересечены секущей, то <strong>накрест лежащие углы равны</strong>.
+        </div>
+
+        <div class="note-box">
+            <strong>Теорема 2 (свойство соответственных углов).</strong><br>
+            Если две параллельные прямые пересечены секущей, то <strong>соответственные углы равны</strong>.
+        </div>
+
+        <div class="note-box">
+            <strong>Теорема 3 (свойство односторонних углов).</strong><br>
+            Если две параллельные прямые пересечены секущей, то <strong>сумма односторонних углов равна \(180^\circ\)</strong>.
+        </div>
+
+        <div class="formula-box">
+            <strong>Краткая сводка:</strong><br>
+            При параллельных прямых:<br>
+            • Накрест лежащие углы <strong>равны</strong>.<br>
+            • Соответственные углы <strong>равны</strong>.<br>
+            • Сумма односторонних углов <strong>\(180^\circ\)</strong>.
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
